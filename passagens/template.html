@@ -201,7 +201,7 @@ filtrar por mala. Antes de comprar, conferir a franquia no site da companhia.</p
 completo no Google e são lidos inteiros a cada rodada. Lyon e Genebra não têm
 cache de calendário nem no site oficial: são lidas por busca completa, em
 rodízio de pares de datas, então cada célula do mapa tem uma idade; o painel a
-mostra. Preço vigente é o da última rodada; leitura velha fica marcada. A aba Baby Moon varre 27 rotas (9 cidades por 3 origens),
+mostra. Preço vigente é o da última rodada; leitura velha fica marcada. A aba Baby Moon varre 33 rotas (11 cidades por 3 origens),
 todas com calendário no Google: cada rodada lê uma fatia (trimestre e duração)
 e a grade inteira de 2027 se renova a cada 24 rodadas, mais a sonda horária
 dos 6 pares mais baratos do grupo com o posicionamento BSB nas mesmas
@@ -227,14 +227,15 @@ const NOME = {LYS:"Lyon", GVA:"Genebra", LIS:"Lisboa",
 const COR = {LYS:"#1d5c8f", GVA:"#2e7d4f", LIS:"#b0701c",
              CGH:"#1d5c8f", SDU:"#1d5c8f", GIG:"#2e7d4f"};
 const ADULTOS = {LYS:2, GVA:2, LIS:2, CGH:1, SDU:2, GIG:2};
-// Aba Lua de mel: 9 cidades x 3 origens. A chave embute a origem quando nao
+// Aba Lua de mel: 11 cidades x 3 origens. A chave embute a origem quando nao
 // e BSB ("GRU:FCO" = Guarulhos para Roma). GRU2/GIG2 sao o posicionamento
 // BSB<->hub, 2 adultos, sondado nas mesmas datas da melhor oferta.
 const LUA_CIDADES = {FCO:"Roma", MXP:"Milão", CDG:"Paris", MAD:"Madri",
   BCN:"Barcelona", BER:"Berlim", FRA:"Frankfurt", LAX:"Los Angeles",
-  YYZ:"Toronto"};
+  YYZ:"Toronto", CUN:"Cancún", SFO:"São Francisco"};
 const CORC = {FCO:"#b3382e", MXP:"#7b5ea7", CDG:"#1d5c8f", MAD:"#b0701c",
-  BCN:"#2e7d4f", BER:"#54524d", FRA:"#0e7490", LAX:"#b0487e", YYZ:"#4d7c0f"};
+  BCN:"#2e7d4f", BER:"#54524d", FRA:"#0e7490", LAX:"#b0487e", YYZ:"#4d7c0f",
+  CUN:"#92400e", SFO:"#155e75"};
 const LUA_ORIGENS = {"":"BSB", "GRU:":"GRU", "GIG:":"GIG"};
 const LUA_ROTAS = [];
 for (const ia of Object.keys(LUA_CIDADES))
@@ -295,7 +296,8 @@ const GRUPOS = {
     intradiaExtra:["LUA"],
     sub:"Caça à oportunidade para a viagem do casal em 2027: Roma é o alvo " +
         "(com Milão como porta alternativa da Itália), comparada com Paris, " +
-        "Madri, Barcelona, Berlim, Frankfurt, Los Angeles e Toronto, a " +
+        "Madri, Barcelona, Berlim, Frankfurt, Los Angeles, São Francisco, " +
+        "Toronto e Cancún, a " +
         "partir de Brasília, São Paulo (GRU) e Rio (GIG). Ida e volta, 2 " +
         "adultos, econômica, 7 a 12 noites, partidas de janeiro a novembro " +
         "de 2027. Quando a melhor oferta sai de GRU ou do Galeão, o painel " +
@@ -406,7 +408,7 @@ function vigenteDe(dest){
 }
 
 function cartoesLua(){
-  // A aba de caca a oportunidade nao mostra 27 cartoes: mostra a manchete da
+  // A aba de caca a oportunidade nao mostra 33 cartoes: mostra a manchete da
   // melhor oferta (com o posicionamento somado) e a matriz cidades x origens.
   const el = document.getElementById("cartoes");
   el.innerHTML = "";
@@ -925,7 +927,7 @@ const TEMAS = {
          SDU:"#1d5c8f", GIG:"#2e7d4f"},
     corc:{FCO:"#b3382e", MXP:"#7b5ea7", CDG:"#1d5c8f", MAD:"#b0701c",
           BCN:"#2e7d4f", BER:"#54524d", FRA:"#0e7490", LAX:"#b0487e",
-          YYZ:"#4d7c0f"},
+          YYZ:"#4d7c0f", CUN:"#92400e", SFO:"#155e75"},
     paleta:["#1d5c8f","#2e7d4f","#b0701c","#b3382e","#7b5ea7","#0e7490",
             "#b0487e","#4d7c0f","#92400e","#155e75"]},
   escuro: {grid:"#26304a", rotulo:"#8a96ad", vazio:"#1a2233",
@@ -933,7 +935,7 @@ const TEMAS = {
          SDU:"#6ab7f5", GIG:"#57c785"},
     corc:{FCO:"#ef6f67", MXP:"#b79df2", CDG:"#6ab7f5", MAD:"#e0a53f",
           BCN:"#57c785", BER:"#9aa3b2", FRA:"#4fc3dd", LAX:"#ef8fc0",
-          YYZ:"#a3d977"},
+          YYZ:"#a3d977", CUN:"#f0b27d", SFO:"#7dd3c8"},
     paleta:["#6ab7f5","#57c785","#e0a53f","#ef6f67","#b79df2","#4fc3dd",
             "#ef8fc0","#a3d977","#f0b27d","#7dd3c8"]},
 };
