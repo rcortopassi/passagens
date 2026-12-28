@@ -3,209 +3,293 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Passagens: Europa, São Paulo, Rio e Baby Moon</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a5f'/%3E%3Cg transform='translate(4 4)'%3E%3Cpath fill='%23e6edf3' d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#FFFFFF">
+<title>Passagens: trabalho, Rio, Brasil, férias e Europa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E7C86'/%3E%3Cg transform='translate(4 4)'%3E%3Cpath fill='%23fff' d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-/* ESTILO A: "Bilhete de embarque" - claro, editorial, tipografia serifada */
+/* Visual de aplicativo (28/12/2026), na linha do /honeymoon/: fundo cinza
+   azulado, cartoes brancos arredondados, acento verde-agua, abas com icone. */
 :root{
-  --fundo:#f7f3ec; --cartao:#fffdf9; --borda:#e3dccd; --texto:#231f18;
-  --fraco:#7a7264; --azul:#1d5c8f; --verde:#2e7d4f; --ambar:#b0701c;
-  --vermelho:#b3382e; --roxo:#7b5ea7;
+  --fundo:#F2F4F7; --cartao:#FFFFFF; --borda:#E3E7EC; --texto:#1D2733;
+  --fraco:#6B7785; --acento:#0E7C86; --acento-bg:rgba(14,124,134,.10);
+  --azul:#1F6FB2; --verde:#0E8F63; --ambar:#A5670B; --vermelho:#C2413A;
+  --roxo:#7B5EA7; --faixa:#E8ECF1;
+  --ok-bg:#EAF6F0; --ok-bd:#BFE3D0; --ru-bg:#FBECEA; --at-bg:#FCF3E0;
+  --sombra:0 1px 2px rgba(29,39,51,.05), 0 8px 24px -16px rgba(29,39,51,.25);
+}
+html[data-theme="dark"]{
+  --fundo:#0E1820; --cartao:#15232E; --borda:#2A3A45; --texto:#E9EEF2;
+  --fraco:#A0ABB2; --acento:#4FC1C9; --acento-bg:rgba(79,193,201,.14);
+  --azul:#7BBEE0; --verde:#3DCB8F; --ambar:#F2BE6A; --vermelho:#EE8672;
+  --roxo:#B79DF2; --faixa:#1C2B36;
+  --ok-bg:#12281F; --ok-bd:#245240; --ru-bg:#3A1F1C; --at-bg:#33290F;
+  --sombra:none;
 }
 *{box-sizing:border-box; margin:0; padding:0}
+html{-webkit-text-size-adjust:100%}
 body{background:var(--fundo); color:var(--texto);
-  font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
-  font-size:16px; line-height:1.55; padding:26px 18px 60px;
-  max-width:1120px; margin:0 auto}
-h1{font-family:"Fraunces",Georgia,serif; font-size:2.4em; font-weight:700;
-  letter-spacing:-.01em; margin-bottom:4px}
-h2{font-family:"Fraunces",Georgia,serif; font-size:1.35em; font-weight:600;
-  margin:40px 0 10px; padding-top:18px; border-top:1px solid var(--borda)}
-.sub{color:var(--fraco); font-size:.85em;
-  font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
-.cartoes{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
-  gap:16px; margin-top:18px}
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:15px; line-height:1.5; padding-bottom:60px}
+.env{max-width:1080px; margin:0 auto; padding-left:16px; padding-right:16px}
+button{font:inherit; color:inherit}
+
+/* topo fixo com as secoes */
+.topo{background:var(--cartao); border-bottom:1px solid var(--borda);
+  position:sticky; top:0; z-index:20}
+.topo .env{padding-top:12px}
+.t-linha{display:flex; justify-content:space-between; align-items:flex-start; gap:12px}
+.t-sup{font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--fraco)}
+h1{font-size:24px; font-weight:750; letter-spacing:-.01em; margin:1px 0}
+.t-datas{font-size:13px; color:var(--fraco); margin-bottom:8px}
+.botao-tema{border:1px solid var(--borda); background:var(--fundo);
+  border-radius:999px; padding:6px 14px; cursor:pointer; font-size:12.5px;
+  color:var(--fraco); white-space:nowrap; margin-top:4px}
+.abas-top{display:grid; grid-template-columns:repeat(5,1fr); margin:0 -6px}
+.abas-top button{display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:7px 2px 9px; background:none; border:0; border-bottom:2.5px solid transparent;
+  color:var(--fraco); font-size:11px; letter-spacing:.05em; text-transform:uppercase;
+  cursor:pointer}
+.abas-top button svg{width:22px; height:22px; fill:currentColor}
+.abas-top button[aria-selected="true"]{color:var(--acento);
+  border-bottom-color:var(--acento); font-weight:700}
+
+/* cabecalho da secao, cidades e vistas */
+.cab{margin-top:18px}
+.cab h2{font-size:22px; font-weight:750; letter-spacing:-.01em}
+.sub{color:var(--fraco); font-size:13.5px; margin-top:4px}
+.sub.curto{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden; cursor:pointer}
+.chips{position:relative; display:flex; gap:8px; overflow-x:auto; padding:12px 16px 4px;
+  margin:0 -16px; scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto; border:1px solid var(--borda); background:var(--cartao);
+  border-radius:999px; padding:7px 14px; font-size:13.5px; cursor:pointer;
+  color:var(--texto); white-space:nowrap}
+.chip.ativa{background:var(--acento); border-color:var(--acento); color:#fff;
+  font-weight:650}
+html[data-theme="dark"] .chip.ativa{color:#0E1820}
+.chip.com-gastos::after{content:""; display:inline-block; width:6px; height:6px;
+  border-radius:50%; background:var(--ambar); margin-left:7px; vertical-align:2px}
+.chip.ativa.com-gastos::after{background:currentColor}
+.vistas{display:flex; gap:4px; background:var(--faixa); border-radius:12px;
+  padding:4px; margin:14px 0 4px; overflow-x:auto; scrollbar-width:none}
+.vistas::-webkit-scrollbar{display:none}
+.vista{flex:1 0 auto; border:0; background:none; border-radius:9px;
+  padding:8px 12px; font-size:13.5px; color:var(--fraco); cursor:pointer;
+  white-space:nowrap}
+.vista.ativa{background:var(--cartao); color:var(--texto); font-weight:650;
+  box-shadow:0 1px 3px rgba(29,39,51,.12)}
+section[hidden]{display:none}
+section h3, .g-h{font-size:12.5px; font-weight:700; text-transform:uppercase;
+  letter-spacing:.05em; color:var(--fraco); margin:22px 2px 8px}
+section h3:first-child{margin-top:16px}
+section h3 + .sub{margin:-4px 2px 10px}
+
+/* cartoes de preco */
+.cartoes{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:12px; margin-top:14px}
 .cartao{background:var(--cartao); border:1px solid var(--borda);
-  border-radius:4px; padding:18px 20px;
-  box-shadow:0 1px 0 rgba(35,31,24,.04), 0 12px 28px -18px rgba(35,31,24,.25)}
-.cartao{border-top:none !important; border-left:4px solid var(--borda)}
-.cartao .dest{font-family:"Fraunces",Georgia,serif; font-weight:700;
-  font-size:1.2em}
-.cartao .preco{font-size:2em; font-weight:700; margin:4px 0;
-  font-family:"Fraunces",Georgia,serif; font-variant-numeric:tabular-nums}
-.cartao .det{color:var(--fraco); font-size:.8em;
-  font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
-.tag{display:inline-block; border-radius:2px; padding:2px 9px;
-  font-size:.55em; font-weight:600; margin-left:8px; vertical-align:4px;
-  font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;
-  text-transform:uppercase; letter-spacing:.06em}
-.tag.baixo{background:#e3efe6; color:var(--verde)}
-.tag.alto{background:#f4e2e0; color:var(--vermelho)}
-.tag.normal{background:#eee9df; color:var(--fraco)}
-.tag.velho{background:#f2e8d8; color:var(--ambar)}
-.aviso{border-radius:4px; padding:13px 17px; margin-top:16px;
-  border:1px solid var(--borda); background:var(--cartao); font-size:.92em}
-.aviso.bom{border-color:#bcd8c4; background:#eef5ef}
+  border-radius:16px; padding:16px 18px; box-shadow:var(--sombra);
+  text-align:left; --cc:var(--acento)}
+.cartao .dest{font-weight:650; font-size:14px; color:var(--fraco);
+  display:flex; align-items:center; gap:8px}
+.cartao .dest::before{content:""; width:9px; height:9px; border-radius:50%;
+  background:var(--cc); flex:0 0 auto}
+.cartao .preco{font-size:30px; font-weight:750; margin:4px 0 6px; line-height:1.15;
+  font-variant-numeric:tabular-nums; letter-spacing:-.01em;
+  display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px}
+.cartao .preco a{color:var(--texto) !important}
+.cartao .det{color:var(--fraco); font-size:13px}
+.cartao .det a{font-weight:600; text-decoration:none}
+button.opcao{cursor:pointer; width:100%}
+button.opcao:hover{border-color:var(--acento)}
+button.opcao .preco{font-size:22px}
+.tag{display:inline-block; border-radius:999px; padding:2px 9px;
+  font-size:11px; font-weight:700; letter-spacing:.03em; text-transform:uppercase;
+  line-height:1.5; white-space:nowrap}
+.tag.baixo{background:var(--ok-bg); color:var(--verde)}
+.tag.alto{background:var(--ru-bg); color:var(--vermelho)}
+.tag.normal{background:var(--faixa); color:var(--fraco)}
+.tag.velho{background:var(--at-bg); color:var(--ambar)}
+.aviso{border-radius:14px; padding:12px 16px; margin-top:12px;
+  border:1px solid var(--borda); background:var(--cartao); font-size:14px}
+.aviso.bom{border-color:var(--ok-bd); background:var(--ok-bg)}
 .aviso .t{font-weight:700}
-.abas{display:flex; gap:0; margin:14px 0; border-bottom:2px solid var(--texto);
-  flex-wrap:wrap}
-.aba{border:none; background:none; color:var(--fraco);
-  border-radius:0; padding:9px 18px; cursor:pointer; font-size:.95em;
-  font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
-.aba.ativa{background:var(--texto); color:var(--fundo); font-weight:600}
-.filtro{display:flex; align-items:center; gap:12px; flex-wrap:wrap;
-  margin:12px 0 8px; padding:12px 16px; background:var(--cartao);
-  border:1px solid var(--borda); border-radius:6px}
-.filtro label{font-weight:600; font-size:.95em}
-.filtro select{font-size:1.05em; padding:8px 36px 8px 12px; min-width:260px;
-  border:1px solid var(--texto); border-radius:4px; background:var(--fundo);
-  color:var(--texto); cursor:pointer;
-  font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
-.filtro .grupo{color:var(--fraco); font-size:.9em}
-.rolagem{overflow-x:auto; border:1px solid var(--borda); border-radius:4px;
-  background:var(--cartao); padding:14px}
-table.mapa{border-collapse:collapse; font-size:.72em;
-  font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+
+/* abas internas (destino do mapa, destino das companhias) */
+.abas{display:flex; gap:6px; margin:4px 0 10px; overflow-x:auto; scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{flex:0 0 auto; border:1px solid var(--borda); background:var(--cartao);
+  color:var(--fraco); border-radius:999px; padding:5px 12px; cursor:pointer;
+  font-size:12.5px; white-space:nowrap}
+.aba.ativa{border-color:var(--acento); color:var(--acento); font-weight:650;
+  background:var(--acento-bg)}
+
+/* paineis, tabelas e graficos */
+.painel, .rolagem{background:var(--cartao); border:1px solid var(--borda);
+  border-radius:16px; padding:16px; box-shadow:var(--sombra)}
+.rolagem{overflow-x:auto}
+table.mapa{border-collapse:collapse; font-size:11px}
 table.mapa th{color:var(--fraco); font-weight:500; padding:1px 3px}
 table.mapa th.dur{text-align:right; padding-right:8px; position:sticky; left:0;
   background:var(--cartao)}
-table.mapa td{width:15px; height:15px; min-width:15px; border-radius:2px;
-  border:1px solid var(--cartao); cursor:default}
+table.mapa td{width:16px; height:16px; min-width:16px; border-radius:4px;
+  border:1.5px solid var(--cartao); cursor:default}
 table.mapa td.tem{cursor:pointer}
-table.mapa td.tem:hover{outline:1.5px solid var(--texto)}
+table.mapa td.tem:hover{outline:2px solid var(--texto)}
 canvas{width:100%; height:auto; display:block}
-.grade2{display:grid; grid-template-columns:1fr; gap:16px}
+.grade2{display:grid; grid-template-columns:1fr; gap:12px}
 @media(min-width:900px){.grade2{grid-template-columns:3fr 2fr}}
-.painel{background:var(--cartao); border:1px solid var(--borda);
-  border-radius:4px; padding:18px 20px;
-  box-shadow:0 12px 28px -20px rgba(35,31,24,.2)}
-table.lista{width:100%; border-collapse:collapse; font-size:.85em;
-  font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
-table.lista th{color:var(--fraco); font-weight:600; text-align:left;
-  padding:6px 8px; border-bottom:2px solid var(--texto);
-  text-transform:uppercase; font-size:.78em; letter-spacing:.05em}
-table.lista td{padding:6px 8px; border-bottom:1px solid var(--borda)}
+.grade2 .painel{overflow-x:auto}
+table.lista{width:100%; border-collapse:collapse; font-size:13.5px}
+table.lista th{color:var(--fraco); font-weight:700; text-align:left;
+  padding:6px 8px; border-bottom:1px solid var(--borda);
+  text-transform:uppercase; font-size:11px; letter-spacing:.05em}
+table.lista td{padding:8px; border-bottom:1px solid var(--borda)}
+table.lista tr:last-child td{border-bottom:0}
 table.lista td.num{text-align:right; font-variant-numeric:tabular-nums}
-.legenda{display:flex; gap:16px; flex-wrap:wrap; color:var(--fraco);
-  font-size:.8em; margin-top:8px;
-  font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
-.legenda .cor{display:inline-block; width:10px; height:10px; border-radius:2px;
+.lista td.melhor{background:var(--ok-bg)}
+.legenda{display:flex; gap:6px 14px; flex-wrap:wrap; color:var(--fraco);
+  font-size:12.5px; margin-top:10px}
+.legenda .cor{display:inline-block; width:10px; height:10px; border-radius:3px;
   margin-right:5px}
-.nota{color:var(--fraco); font-size:.82em; margin-top:8px;
-  font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
-.metodo{color:var(--fraco); font-size:.88em; margin-top:34px;
-  border-top:1px solid var(--borda); padding-top:16px}
-.metodo p{margin-bottom:9px}
-#dica{position:fixed; display:none; background:var(--texto); color:var(--fundo);
-  border:none; border-radius:3px; padding:7px 11px; font-size:.8em;
-  pointer-events:none; z-index:10; max-width:300px;
-  font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
-.palpite{border-left:3px solid var(--ambar); padding-left:14px; margin-top:14px;
-  color:var(--fraco); font-size:.9em}
-.veredito{border-left:4px solid var(--verde); background:#eef5ef;
-  border-radius:0 4px 4px 0; padding:12px 16px; margin:12px 0 8px}
+.nota{color:var(--fraco); font-size:12.5px; margin-top:8px}
+.veredito{border:1px solid var(--ok-bd); background:var(--ok-bg);
+  border-radius:12px; padding:12px 14px; margin:10px 0 12px; font-size:14px}
 .veredito b{color:var(--verde)}
-a.compra{color:inherit; text-decoration:none;
-  border-bottom:1px dotted var(--fraco)}
+.palpite{background:var(--at-bg); border-radius:14px; padding:12px 16px;
+  margin-top:14px; color:var(--texto); font-size:13.5px}
+.palpite b{color:var(--ambar)}
+a.compra{color:inherit; text-decoration:none; border-bottom:1px dotted var(--fraco)}
 a.compra:hover{border-bottom:1px solid currentColor}
-.lista td.melhor{background:#eef5ef}
-.botao-tema{float:right; margin-top:10px; border:1px solid var(--borda);
-  background:var(--cartao); color:var(--texto); border-radius:999px;
-  padding:6px 16px; cursor:pointer; font-size:.85em;
-  font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
-/* modo noturno: mesmas formas, paleta escura; ativado pelo botao no topo */
-html[data-theme="dark"]{
-  --fundo:#0c111c; --cartao:#151c2b; --borda:#2a3550; --texto:#dbe4f3;
-  --fraco:#8a96ad; --azul:#6ab7f5; --verde:#57c785; --ambar:#e0a53f;
-  --vermelho:#ef6f67; --roxo:#b79df2;
+#dica{position:fixed; display:none; background:var(--texto); color:var(--fundo);
+  border-radius:10px; padding:8px 12px; font-size:12.5px; pointer-events:none;
+  z-index:30; max-width:300px}
+
+/* aba de gastos */
+.g-topo{background:var(--cartao); border:1px solid var(--borda);
+  border-radius:16px; padding:16px 18px; margin-top:14px; box-shadow:var(--sombra)}
+.g-rot{font-size:13px; color:var(--fraco); font-weight:650}
+.g-tot{margin:4px 0 6px; font-size:30px; font-weight:750; line-height:1.15;
+  font-variant-numeric:tabular-nums; letter-spacing:-.01em}
+.g-brl{display:block; font-size:13.5px; font-weight:600; color:var(--fraco);
+  letter-spacing:0; margin-top:2px}
+.g-sub{font-size:13.5px; color:var(--fraco); margin-top:4px}
+.g-sub b{color:var(--texto)}
+.g-cat{background:var(--cartao); border:1px solid var(--borda);
+  border-radius:14px; padding:12px 14px; margin:8px 0}
+.g-lin{display:flex; justify-content:space-between; gap:12px; font-size:15px;
+  align-items:baseline}
+.g-lin b{white-space:nowrap; font-variant-numeric:tabular-nums}
+.g-barra{height:8px; background:var(--faixa); border-radius:999px;
+  margin:8px 0 6px; overflow:hidden}
+.g-barra i{display:block; height:100%; background:var(--acento); border-radius:999px}
+.g-cat small{display:block; color:var(--fraco); font-size:12.5px; line-height:1.45}
+
+/* metodo */
+details.metodo{margin-top:28px; background:var(--cartao); border:1px solid var(--borda);
+  border-radius:14px; padding:0 16px; color:var(--fraco); font-size:13px}
+details.metodo summary{cursor:pointer; padding:12px 0; font-weight:650;
+  color:var(--texto); font-size:14px}
+details.metodo p{margin-bottom:10px}
+@media(max-width:520px){
+  .cartao .preco, .g-tot{font-size:26px}
+  .abas-top button{font-size:10px; letter-spacing:.03em}
 }
-html[data-theme="dark"] .cartao{box-shadow:none}
-html[data-theme="dark"] .painel{box-shadow:none}
-html[data-theme="dark"] .tag.baixo{background:#15311f; color:var(--verde)}
-html[data-theme="dark"] .tag.alto{background:#3a1d1c; color:var(--vermelho)}
-html[data-theme="dark"] .tag.normal{background:#232c3f; color:var(--fraco)}
-html[data-theme="dark"] .tag.velho{background:#33290f; color:var(--ambar)}
-html[data-theme="dark"] .aviso.bom{border-color:#2c5c3c; background:#12281b}
-html[data-theme="dark"] .veredito{background:#12281b}
-html[data-theme="dark"] .lista td.melhor{background:#12281b}
-html[data-theme="dark"] .palpite{border-left-color:var(--ambar)}
 </style>
 </head>
 <body>
-<button class="botao-tema" id="botaoTema" onclick="alternaTema()"></button>
-<h1>Passagens</h1>
-<div class="filtro"><label for="selCidade">Cidade</label>
-<select id="selCidade" onchange="trocaCidade(this.value)"></select>
-<span class="grupo" id="filtroGrupo"></span></div>
-<div class="sub" id="subGrupo"></div>
-<div class="sub" id="carimbo"></div>
+<header class="topo"><div class="env">
+  <div class="t-linha">
+    <div>
+      <p class="t-sup">Saindo de Brasília</p>
+      <h1>Passagens</h1>
+      <p class="t-datas" id="carimbo"></p>
+    </div>
+    <button class="botao-tema" id="botaoTema" onclick="alternaTema()"></button>
+  </div>
+  <nav class="abas-top" id="abasGrupo" role="tablist"></nav>
+</div></header>
 
-<div id="alertas"></div>
-<div class="cartoes" id="cartoes"></div>
-
-<h2>Mapa de calor: quando ir</h2>
-<div class="sub">Menor preço conhecido por data de partida e duração da estadia.
-Célula apagada: ainda sem leitura. Passe o mouse para o detalhe.</div>
-<div class="abas" id="abasMapa"></div>
-<div class="rolagem" id="mapa"></div>
-<div class="legenda" id="legMapa"></div>
-
-<h2>Quando comprar: evolução do menor preço</h2>
-<div class="sub">Menor preço do dia em cada destino, entre todos os pares de datas
-já lidos, com a média móvel de 30 dias tracejada. O alerta dispara quando o
-preço cruza para baixo a média com folga de 3%.</div>
-<div class="painel"><canvas id="serie" height="320"></canvas>
-<div class="legenda" id="legSerie"></div></div>
-
-<div class="painel" style="margin-top:14px">
-<b>Melhor momento de compra: hora e dia da semana</b>
-<div class="sub" id="momentoSub"></div>
-<div id="momentoCorpo"></div>
+<main class="env">
+<div class="cab">
+  <h2 id="tituloGrupo"></h2>
+  <p class="sub curto" id="subGrupo" onclick="this.classList.toggle('curto')" title="Toque para ler tudo"></p>
 </div>
+<div class="chips" id="chipsCidade"></div>
+<nav class="vistas" id="abasVista"></nav>
 
-<h2>Por companhia aérea</h2>
-<div class="sub">Menor preço do dia por companhia (ou combinação vendida junta,
-como Gol com Air France), nos pares de datas sondados em detalhe.</div>
-<div class="abas" id="abasCia"></div>
-<div class="grade2">
-  <div class="painel"><canvas id="grafCia" height="300"></canvas>
-  <div class="legenda" id="legCia"></div></div>
-  <div class="painel"><table class="lista" id="tabCia"></table>
-  <div class="nota" id="notaCia"></div></div>
-</div>
+<section data-vista="resumo">
+  <div id="alertas"></div>
+  <div class="cartoes" id="cartoes"></div>
+  <div class="palpite" id="palpite"></div>
+</section>
 
-<h2>Referência do próprio Google</h2>
-<div class="sub">O Google publica, por rota e datas, se o preço atual está baixo,
-típico ou alto em relação ao histórico dele. Última leitura de cada par sondado.</div>
-<div class="painel"><table class="lista" id="tabIns"></table></div>
+<section data-vista="mapa" hidden>
+  <h3>Mapa de calor: quando ir</h3>
+  <p class="sub">Menor preço conhecido por data de partida e duração da estadia.
+  Célula apagada: ainda sem leitura. Toque numa célula para abrir a compra.</p>
+  <div class="abas" id="abasMapa"></div>
+  <div class="rolagem" id="mapa"></div>
+  <div class="legenda" id="legMapa"></div>
+</section>
 
-<h2 id="tDiretas">Conferência direto no site da companhia</h2>
-<div class="sub" id="subDiretas">Tarifa mais barata que a própria companhia anuncia
-no site dela para o trecho, lida na mesma frequência do Google Flights. Preço de
-1 adulto, só ida, por direção; a soma das duas direções equivale a uma ida e
-volta, porque tarifa doméstica é vendida por trecho.</div>
-<div class="painel" id="paiDiretas"><table class="lista" id="tabDiretas"></table>
-<div class="nota" id="notaDiretas"></div></div>
+<section data-vista="evolucao" hidden>
+  <h3>Evolução do menor preço</h3>
+  <p class="sub">Menor preço do dia em cada destino, entre todos os pares de datas
+  já lidos, com a média móvel de 30 dias tracejada. O alerta dispara quando o
+  preço cruza para baixo a média com folga de 3%.</p>
+  <div class="painel"><canvas id="serie" height="320"></canvas>
+  <div class="legenda" id="legSerie"></div></div>
+  <h3>Melhor momento de compra: hora e dia da semana</h3>
+  <p class="sub" id="momentoSub"></p>
+  <div class="painel" id="momentoCorpo"></div>
+</section>
 
-<div class="palpite" id="palpite"></div>
+<section data-vista="cias" hidden>
+  <h3>Por companhia aérea</h3>
+  <p class="sub">Menor preço do dia por companhia (ou combinação vendida junta,
+  como Gol com Air France), nos pares de datas sondados em detalhe.</p>
+  <div class="abas" id="abasCia"></div>
+  <div class="grade2">
+    <div class="painel"><canvas id="grafCia" height="300"></canvas>
+    <div class="legenda" id="legCia"></div></div>
+    <div class="painel"><table class="lista" id="tabCia"></table>
+    <div class="nota" id="notaCia"></div></div>
+  </div>
+  <h3>Referência do próprio Google</h3>
+  <p class="sub">O Google publica, por rota e datas, se o preço atual está baixo,
+  típico ou alto em relação ao histórico dele. Última leitura de cada par sondado.</p>
+  <div class="painel" style="overflow-x:auto"><table class="lista" id="tabIns"></table></div>
+  <h3 id="tDiretas">Conferência direto no site da companhia</h3>
+  <p class="sub" id="subDiretas">Tarifa mais barata que a própria companhia anuncia
+  no site dela para o trecho, lida na mesma frequência do Google Flights. Preço de
+  1 adulto, só ida, por direção; a soma das duas direções equivale a uma ida e
+  volta, porque tarifa doméstica é vendida por trecho.</p>
+  <div class="painel" id="paiDiretas" style="overflow-x:auto"><table class="lista" id="tabDiretas"></table>
+  <div class="nota" id="notaDiretas"></div></div>
+</section>
 
-<div class="metodo">
+<section data-vista="gastos" hidden>
+  <h3>Estimativa de gastos da viagem</h3>
+  <div id="gastos"></div>
+</section>
+
+<details class="metodo"><summary>Método e últimas rodadas</summary>
 <p><b>Método.</b> Fonte: Google Flights, lido diretamente (busca completa por par
 de datas e calendário de preços onde a rota tem cache). O preço é o da tarifa
 mais barata da econômica; em geral NÃO inclui bagagem despachada nas tarifas
 básicas de algumas companhias, e o mercado brasileiro do Google não permite
 filtrar por mala. Antes de comprar, conferir a franquia no site da companhia.</p>
-<p><b>Leituras.</b> Lisboa, Congonhas, Santos Dumont e Galeão têm calendário
-completo no Google e são lidos inteiros a cada rodada. Lyon e Genebra não têm
-cache de calendário nem no site oficial: são lidas por busca completa, em
-rodízio de pares de datas, então cada célula do mapa tem uma idade; o painel a
-mostra. Preço vigente é o da última rodada; leitura velha fica marcada. A aba Baby Moon varre 33 rotas (11 cidades por 3 origens),
-todas com calendário no Google: cada rodada lê uma fatia (trimestre e duração)
-e a grade inteira de 2027 se renova a cada 24 rodadas, mais a sonda horária
-dos 6 pares mais baratos do grupo com o posicionamento BSB nas mesmas
-datas.</p>
+<p><b>Leituras.</b> Lisboa, Congonhas, Santos Dumont, Galeão e os destinos de
+descanso no Brasil são lidos pelo calendário de preços do Google, inteiros a
+cada rodada. Lyon e Genebra não têm cache de calendário nem no site oficial:
+são lidas por busca completa, em rodízio de pares de datas, então cada célula
+do mapa tem uma idade; o painel a mostra. Preço vigente é o da última rodada;
+leitura velha fica marcada. A seção Férias varre 33 rotas (11 cidades por 3
+origens): cada rodada lê uma fatia (trimestre e duração) e a grade inteira de
+2027 se renova a cada 24 rodadas, mais a sonda horária dos 6 pares mais
+baratos do grupo com o posicionamento BSB nas mesmas datas.</p>
 <p><b>Conferência direta.</b> Para Congonhas, o painel também lê na mesma
 frequência a tarifa mais barata que a própria GOL anuncia no site dela (o
 cache que alimenta as páginas de ofertas do voegol.com.br). A busca completa
@@ -215,18 +299,26 @@ contra robôs e fica de fora.</p>
 média móvel de 30 dias com folga de 3%, com silêncio de 48h; aviso forte quando
 fica abaixo do percentil 10 de tudo que já foi visto no destino. Nas duas
 primeiras semanas não há base para média e o painel diz isso em vez de inventar.</p>
+<p><b>Gastos.</b> A aba Gastos existe nas férias que já têm estimativa além da
+passagem (ponto âmbar ao lado da cidade). A conta parte do que a lua de mel de
+dezembro de 2026 custou e é uma estimativa para planejar, não uma cotação.</p>
 <p id="diagnostico"></p>
-</div>
+</details>
+</main>
 <div id="dica"></div>
 
 <script>
 "use strict";
 const H = /*__DADOS__*/{};
 const NOME = {LYS:"Lyon", GVA:"Genebra", LIS:"Lisboa",
-              CGH:"Congonhas", SDU:"Santos Dumont", GIG:"Galeão"};
+              CGH:"Congonhas", SDU:"Santos Dumont", GIG:"Galeão",
+              FOR:"Fortaleza", REC:"Recife", JPA:"João Pessoa",
+              FEN:"Fernando de Noronha", NAT:"Natal", MCZ:"Maceió",
+              SSA:"Salvador"};
 const COR = {LYS:"#1d5c8f", GVA:"#2e7d4f", LIS:"#b0701c",
              CGH:"#1d5c8f", SDU:"#1d5c8f", GIG:"#2e7d4f"};
-const ADULTOS = {LYS:2, GVA:2, LIS:2, CGH:1, SDU:2, GIG:2};
+const ADULTOS = {LYS:2, GVA:2, LIS:2, CGH:1, SDU:2, GIG:2,
+  FOR:2, REC:2, JPA:2, FEN:2, NAT:2, MCZ:2, SSA:2};
 // Aba Lua de mel: 11 cidades x 3 origens. A chave embute a origem quando nao
 // e BSB ("GRU:FCO" = Guarulhos para Roma). GRU2/GIG2 sao o posicionamento
 // BSB<->hub, 2 adultos, sondado nas mesmas datas da melhor oferta.
@@ -251,7 +343,7 @@ ADULTOS.GRU2 = 2; ADULTOS.GIG2 = 2;
 const ROTA_EXTRA = {GRU2:["BSB","GRU"], GIG2:["BSB","GIG"]};
 const rotaDe = k => ROTA_EXTRA[k] || (k.includes(":") ? k.split(":") : ["BSB", k]);
 const GRUPOS = {
-  europa: {nome:"Europa", destinos:["LYS","GVA","LIS"], padrao:"LIS",
+  europa: {nome:"Europa", icone:"europa", titulo:"Europa, janeiro a março de 2027", destinos:["LYS","GVA","LIS"], padrao:"LIS",
     durMin:7, durMax:14, fixo:["2027-01-01","2027-03-18"],
     sub:"Brasília (BSB) para Lyon, Genebra e Lisboa; ida e volta, 2 adultos, " +
         "econômica; partidas de 01/01/2027 a 18/03/2027 com volta até " +
@@ -265,7 +357,7 @@ const GRUPOS = {
         "Carnaval. Melhor época provável de compra: de setembro a início de " +
         "dezembro de 2026, com a Black Friday (27/11/2026) como evento de " +
         "maior chance."},
-  sp: {nome:"São Paulo", destinos:["CGH"], padrao:"CGH",
+  sp: {nome:"Trabalho", icone:"trabalho", titulo:"São Paulo, a trabalho", destinos:["CGH"], padrao:"CGH",
     durMin:2, durMax:7,
     sub:"Brasília (BSB) para São Paulo Congonhas (CGH); ida e volta, " +
         "1 adulto, econômica. Sem viagem marcada: o painel vigia os próximos " +
@@ -278,7 +370,7 @@ const GRUPOS = {
         "barato, sexta e domingo à noite mais caros; feriados prolongados e " +
         "férias escolares sobem. Comprar de 2 semanas a 2 meses antes " +
         "costuma bastar; última hora é caro."},
-  rio: {nome:"Rio de Janeiro", destinos:["SDU","GIG"], padrao:"SDU",
+  rio: {nome:"Rio", icone:"rio", titulo:"Rio de Janeiro", destinos:["SDU","GIG"], padrao:"SDU",
     durMin:2, durMax:7,
     sub:"Brasília (BSB) para Rio de Janeiro, Santos Dumont (SDU) e Galeão " +
         "(GIG); ida e volta, 2 adultos, econômica. Sem viagem marcada: o " +
@@ -291,7 +383,7 @@ const GRUPOS = {
         "janelas tradicionalmente baratas são de abril a junho e de agosto " +
         "a novembro. Comprar de 1 a 3 meses antes costuma pegar os menores " +
         "preços."},
-  lua: {nome:"Baby Moon", destinos:LUA_ROTAS, padrao:"FCO",
+  lua: {nome:"Férias", icone:"ferias", titulo:"Férias no exterior", destinos:LUA_ROTAS, padrao:"FCO",
     durMin:7, durMax:12, fixo:["2027-01-01","2027-11-30"], lua:true,
     intradiaExtra:["LUA"],
     sub:"Caça à oportunidade para a viagem do casal em 2027: Roma é o alvo " +
@@ -314,6 +406,22 @@ const GRUPOS = {
         "(26/11/2027 para partidas do fim do ano; a de 27/11/2026 já pega " +
         "as partidas do 1º semestre) como evento de maior chance."},
 };
+GRUPOS.brasil = {nome:"Brasil", icone:"brasil", titulo:"Descanso no Brasil",
+  destinos:["FOR","REC","JPA","FEN","NAT","MCZ","SSA"], padrao:"FOR",
+  durMin:3, durMax:7,
+  sub:"Brasília (BSB) para o litoral do Nordeste: Fortaleza, Recife, João " +
+      "Pessoa, Fernando de Noronha, Natal, Maceió e Salvador; ida e volta, " +
+      "2 adultos, econômica. Sem viagem marcada: o painel vigia os próximos " +
+      "4 meses, estadias de 3 a 7 noites, para ir quando estiver barato; a " +
+      "janela anda sozinha todo dia.",
+  palpite:"<b>Palpite inicial, ainda não medido por este painel</b> " +
+      "(sazonalidade conhecida do mercado doméstico; vai sendo substituído " +
+      "pela medição): o Nordeste é mais caro de dezembro ao Carnaval e em " +
+      "julho; as janelas baratas costumam ser de março a junho e de agosto " +
+      "a novembro, fora dos feriados prolongados. Noronha tem poucos voos e " +
+      "preço alto o ano todo; o que varia mais é a disponibilidade. Comprar " +
+      "de 1 a 3 meses antes costuma pegar os menores preços."};
+const ORDEM_GRUPOS = ["sp", "rio", "brasil", "lua", "europa"];
 const TODOS = Object.values(GRUPOS).flatMap(g=>g.destinos);
 TODOS.push("GRU2", "GIG2");   // posicionamento: precisa de series como os demais
 let grupoAtivo = "sp";   // abre em Sao Paulo (pedido de 02/10/2026)
@@ -321,7 +429,7 @@ let grupoAtivo = "sp";   // abre em Sao Paulo (pedido de 02/10/2026)
 // cidadeAtiva = null mostra o grupo inteiro (comparacao entre destinos);
 // nos grupos domesticos e Europa a cidade e a sigla do destino; na Baby Moon
 // e a sigla da cidade, somando as tres origens.
-let cidadeAtiva = "CGH";
+let cidadeAtiva = null;
 const iataDe = k => k.includes(":") ? k.split(":")[1] : k;
 const DEST = () => {
   const d = GRUPOS[grupoAtivo].destinos;
@@ -518,7 +626,7 @@ function cartoes(){
     const d = SD[dest], m = vig[dest];
     const card = document.createElement("div");
     card.className = "cartao";
-    card.style.borderTop = "3px solid " + COR[dest];
+    card.style.setProperty("--cc", COR[dest]);
     let corpo = `<div class="dest">${NOME[dest]}</div>`;
     if (!m){
       corpo += `<div class="preco">sem leitura</div>
@@ -686,8 +794,9 @@ function mapa(){
 /* ---------- grafico de linhas generico ---------- */
 function desenhaLinhas(cv, series, opts){
   // series: [{nome, cor, pontos:[[x,y]...], tracejada}]
+  if (cv.offsetParent === null) return;   // secao escondida: desenha ao abrir
   const ctx = cv.getContext("2d");
-  const W = cv.parentElement.clientWidth - 32 || 800;
+  const W = Math.max(280, cv.parentElement.clientWidth - 32);
   if (!cv.dataset.h) cv.dataset.h = cv.getAttribute("height");
   const HT = +cv.dataset.h;
   cv.width = W*2; cv.height = HT*2; ctx.scale(2,2);
@@ -915,29 +1024,18 @@ function abasCia(){
     el.appendChild(b);
   }
 }
-const PALETA = ["#1d5c8f","#2e7d4f","#b0701c","#b3382e","#7b5ea7","#0e7490",
-                "#b0487e","#4d7c0f","#92400e","#155e75"];
+const PALETA = [];
 /* ---------- temas: claro (padrao) e noturno ---------- */
-// As cores dos GRAFICOS nao vem do CSS (canvas e estilos inline), entao cada
-// tema carrega grade, rotulos, celula vazia e as paletas de linhas; a troca
-// muta COR/CORC/PALETA e redesenha tudo com renderGrupo().
+// As cores dos GRAFICOS nao vem do CSS (canvas e estilos inline): cada tema
+// carrega grade, rotulos, celula vazia e a paleta de linhas; a troca
+// redistribui COR/CORC pela paleta e redesenha tudo com renderGrupo().
 const TEMAS = {
-  claro: {grid:"#e3dccd", rotulo:"#7a7264", vazio:"#efe9dc",
-    cor:{LYS:"#1d5c8f", GVA:"#2e7d4f", LIS:"#b0701c", CGH:"#1d5c8f",
-         SDU:"#1d5c8f", GIG:"#2e7d4f"},
-    corc:{FCO:"#b3382e", MXP:"#7b5ea7", CDG:"#1d5c8f", MAD:"#b0701c",
-          BCN:"#2e7d4f", BER:"#54524d", FRA:"#0e7490", LAX:"#b0487e",
-          YYZ:"#4d7c0f", CUN:"#92400e", SFO:"#155e75"},
-    paleta:["#1d5c8f","#2e7d4f","#b0701c","#b3382e","#7b5ea7","#0e7490",
-            "#b0487e","#4d7c0f","#92400e","#155e75"]},
-  escuro: {grid:"#26304a", rotulo:"#8a96ad", vazio:"#1a2233",
-    cor:{LYS:"#6ab7f5", GVA:"#57c785", LIS:"#e0a53f", CGH:"#6ab7f5",
-         SDU:"#6ab7f5", GIG:"#57c785"},
-    corc:{FCO:"#ef6f67", MXP:"#b79df2", CDG:"#6ab7f5", MAD:"#e0a53f",
-          BCN:"#57c785", BER:"#9aa3b2", FRA:"#4fc3dd", LAX:"#ef8fc0",
-          YYZ:"#a3d977", CUN:"#f0b27d", SFO:"#7dd3c8"},
-    paleta:["#6ab7f5","#57c785","#e0a53f","#ef6f67","#b79df2","#4fc3dd",
-            "#ef8fc0","#a3d977","#f0b27d","#7dd3c8"]},
+  claro: {grid:"#E3E7EC", rotulo:"#6B7785", vazio:"#EDF0F4",
+    paleta:["#0E7C86","#D9722B","#3B6FB6","#B4543F","#5E8C3A","#7B5EA7",
+            "#C2413A","#B7791F","#2F89B5","#8A5A72","#4D7C0F","#57656B"]},
+  escuro: {grid:"#2A3A45", rotulo:"#A0ABB2", vazio:"#1C2B36",
+    paleta:["#4FC1C9","#F3A155","#7BBEE0","#EE8672","#8DBB63","#B79DF2",
+            "#F07F8F","#F2BE6A","#63B2DA","#D7A0C0","#A3D977","#A0ABB2"]},
 };
 let tema = null;
 try { tema = localStorage.getItem("tema"); } catch(e){}
@@ -947,13 +1045,16 @@ if (tema !== "claro" && tema !== "escuro")
 const T = () => TEMAS[tema];
 function aplicaTema(){
   document.documentElement.dataset.theme = tema === "escuro" ? "dark" : "light";
-  const t = T();
-  Object.assign(COR, t.cor);
-  Object.assign(CORC, t.corc);
-  for (const k of LUA_ROTAS) COR[k] = CORC[k.includes(":") ? k.split(":")[1] : k];
-  PALETA.length = 0; PALETA.push(...t.paleta);
+  const p = T().paleta;
+  PALETA.length = 0; PALETA.push(...p);
+  for (const cfg of Object.values(GRUPOS)){
+    if (cfg.lua) continue;
+    cfg.destinos.forEach((d, i) => COR[d] = p[i % p.length]);
+  }
+  Object.keys(LUA_CIDADES).forEach((ia, i) => CORC[ia] = p[i % p.length]);
+  for (const k of LUA_ROTAS) COR[k] = CORC[iataDe(k)];
   const btn = document.getElementById("botaoTema");
-  if (btn) btn.textContent = tema === "escuro" ? "modo claro" : "modo noturno";
+  if (btn) btn.textContent = tema === "escuro" ? "Modo claro" : "Modo noturno";
 }
 function alternaTema(){
   tema = tema === "escuro" ? "claro" : "escuro";
@@ -1114,47 +1215,162 @@ function diagnostico(){
 }
 diagnostico();
 
-/* ---------- filtro de cidade e montagem ---------- */
-// Lista de cidades no alto: uma opcao por cidade acompanhada, agrupada por
-// painel; grupos com mais de uma cidade ganham tambem a opcao "todas", que
-// mostra a comparacao entre elas. A escolha fica guardada no navegador.
-function opcoesCidade(){
-  const ops = [];
-  for (const [g, cfg] of Object.entries(GRUPOS)){
-    const cidades = cfg.lua
-      ? Object.entries(LUA_CIDADES).map(([ia, n]) => [ia, n])
-      : cfg.destinos.map(d => [d, NOME[d]]);
-    const itens = [];
-    if (cidades.length > 1) itens.push({v: g + "|", t: cfg.nome + ": todas as cidades"});
-    for (const [ia, n] of cidades) itens.push({v: g + "|" + ia, t: n});
-    ops.push({grupo: cfg.nome, itens});
+/* ---------- estimativa de gastos (cenario de Natal e Reveillon) ---------- */
+// Pedido de 28/12/2026. Base: o que a lua de mel de dez/2026 custou (hotel
+// e carro rateados do pacote da agencia; refeicoes e extras do orcamento do
+// roteiro), a R$ 5,68 por dolar. Cancun nao tem dado proprio: e estimativa.
+// Cada item: [tipo de gasto, minimo, maximo, nota]. Valores em reais, para
+// os dois, SEM passagem (a passagem vem do proprio painel).
+const CENARIO = "Natal e Réveillon: 14 noites, de 20/12/2027 a 03/01/2028, 2 adultos";
+const GASTOS = {
+  SFO: {titulo:"Pacific Grove e Carmel, chegando por São Francisco",
+    obs:"São Francisco fica a cerca de 2 horas de estrada de Pacific Grove; dá para ir direto do aeroporto.",
+    itens:[
+      ["Hospedagem", 23000, 27000, "14 noites em pousada do padrão do Gosby House (cerca de R$ 1.770 a diária nesta viagem); a semana do Réveillon puxa para cima."],
+      ["Carro e gasolina", 8000, 8000, "SUV médio a cerca de US$ 90 por dia, com seguro, mais uns US$ 150 de gasolina."],
+      ["Refeições", 14000, 18000, "De US$ 180 a 230 por dia para os dois, com imposto e gorjeta; foi o ritmo de Pacific Grove e Carmel."],
+      ["Passeios e extras", 2000, 2000, "17-Mile Drive, Point Lobos, aquário, estacionamentos e gorjetas."]]},
+  LAX: {titulo:"Pacific Grove e Carmel, chegando por Los Angeles",
+    obs:"Los Angeles fica a 5 ou 6 horas de estrada; por isso entra uma noite perto do aeroporto em cada ponta.",
+    itens:[
+      ["Hospedagem", 23000, 27000, "14 noites em pousada do padrão do Gosby House (cerca de R$ 1.770 a diária nesta viagem); a semana do Réveillon puxa para cima."],
+      ["Noites no aeroporto", 2100, 2100, "2 noites no Holiday Inn do aeroporto de Los Angeles, uma na chegada e uma na volta."],
+      ["Carro e gasolina", 8500, 8500, "SUV médio a cerca de US$ 90 por dia, com seguro, mais uns US$ 230 de gasolina (a estrada é mais longa)."],
+      ["Refeições", 14000, 18000, "De US$ 180 a 230 por dia para os dois, com imposto e gorjeta."],
+      ["Passeios e extras", 2000, 2000, "17-Mile Drive, Point Lobos, aquário, estacionamentos e gorjetas."]]},
+  CUN: {titulo:"Cancún, resort tudo incluído",
+    obs:"Sem dado próprio: faixa estimada para resort de padrão médio a alto nessa semana (US$ 450 a 700 por noite). Nenhum hotel foi cotado.",
+    itens:[
+      ["Hospedagem com refeições", 36000, 56000, "14 noites em tudo incluído; comida e bebida entram na diária."],
+      ["Traslados", 500, 500, "Aeroporto ao hotel, ida e volta."],
+      ["Passeios e extras", 4000, 5000, "Chichén Itzá, Isla Mujeres, cenotes e gorjetas."]]},
+};
+const faixa = (a, b) => a === b ? fmt(a) : fmt(a) + " a " + fmt(b);
+function passagemDe(ia){
+  let m = null;
+  for (const pfx of ["", "GRU:", "GIG:"]){
+    const v = vigenteDe(pfx + ia);
+    if (v && (!m || v.preco < m.preco)) m = {...v, k: pfx + ia};
   }
-  return ops;
+  return m;
 }
-function montaSelect(){
-  const sel = document.getElementById("selCidade");
-  sel.innerHTML = "";
-  for (const o of opcoesCidade()){
-    const og = document.createElement("optgroup");
-    og.label = o.grupo;
-    for (const it of o.itens){
-      const op = document.createElement("option");
-      op.value = it.v; op.textContent = it.t;
-      og.appendChild(op);
+function somaGastos(ia){
+  const g = GASTOS[ia];
+  return [g.itens.reduce((s, x) => s + x[1], 0), g.itens.reduce((s, x) => s + x[2], 0)];
+}
+function gastos(){
+  const el = document.getElementById("gastos");
+  const cfg = GRUPOS[grupoAtivo];
+  if (!cfg.lua){ el.innerHTML = ""; return; }
+  if (!cidadeAtiva || !GASTOS[cidadeAtiva]){
+    // comparacao das opcoes que ja tem estimativa
+    let html = `<p class="sub">${CENARIO}. Toque numa opção para ver a conta por tipo de gasto.</p><div class="cartoes">`;
+    for (const ia of Object.keys(GASTOS)){
+      const [a, b] = somaGastos(ia), p = passagemDe(ia);
+      html += `<button class="cartao opcao" onclick="trocaCidade('lua|${ia}', 'gastos')">
+        <div class="dest">${GASTOS[ia].titulo}</div>
+        <div class="preco">${faixa(a, b)}</div>
+        <div class="det">sem passagem${p ? "; passagem de referência hoje: " + fmt(p.preco) : "; passagem ainda sem leitura"}</div></button>`;
     }
-    sel.appendChild(og);
+    html += `</div><p class="nota">As outras cidades das férias ainda não têm estimativa de gastos além da passagem.</p>`;
+    el.innerHTML = html;
+    return;
   }
-  sel.value = grupoAtivo + "|" + (cidadeAtiva || "");
+  const g = GASTOS[cidadeAtiva], [a, b] = somaGastos(cidadeAtiva), p = passagemDe(cidadeAtiva);
+  const teto = Math.max(...g.itens.map(x => x[2]), p ? p.preco : 0);
+  let html = `<div class="g-topo"><p class="g-rot">${g.titulo}</p>
+    <p class="g-tot">${faixa(a, b)}<span class="g-brl">gastos no destino, sem passagem</span></p>
+    <p class="g-sub">${CENARIO}.</p>`;
+  if (p) html += `<p class="g-sub">Com a passagem de referência (${fmt(p.preco)}): <b>${faixa(a + p.preco, b + p.preco)}</b>.</p>`;
+  html += `</div><h3 class="g-h">Por tipo de gasto</h3>`;
+  const linha = (cat, v, pct, nota, cor) => `<div class="g-cat"><div class="g-lin"><span>${cat}</span><b>${v}</b></div>
+    <div class="g-barra"><i style="width:${Math.max(2, Math.round(pct))}%${cor ? ";background:" + cor : ""}"></i></div>
+    <small>${nota}</small></div>`;
+  if (p){
+    const [ida, durS] = p.ch.split("|");
+    const volta = new Date(ida + "T12:00:00Z"); volta.setUTCDate(volta.getUTCDate() + +durS);
+    html += linha("Passagem (referência)", `<a class="compra" href="${linkGoogle(p.k, ida, dstr(volta))}" target="_blank" rel="noopener">${fmt(p.preco)}</a>`,
+      100 * p.preco / teto,
+      `Menor preço de hoje no painel: ${NOME[p.k]}, ${dbr(ida)} a ${dbr(dstr(volta))}, só o voo. As datas do Natal de 2027 ainda não estão à venda (abrem por volta de fevereiro de 2027); na lua de mel, São Paulo a Los Angeles nessas datas saiu por R$ 11.555.`,
+      "var(--fraco)");
+  } else {
+    html += linha("Passagem", "sem leitura", 0,
+      "O painel ainda não leu preço para esta cidade; as datas do Natal de 2027 abrem por volta de fevereiro de 2027. Na lua de mel, São Paulo a Los Angeles nessas datas saiu por R$ 11.555.", "var(--fraco)");
+  }
+  for (const [cat, mi, ma, nota] of g.itens) html += linha(cat, faixa(mi, ma), 100 * ma / teto, nota);
+  html += `<p class="nota">${g.obs} Base da conta: o que a lua de mel de dezembro de 2026 custou na Califórnia, a R$ 5,68 por dólar. É estimativa para planejar, não cotação.</p>`;
+  el.innerHTML = html;
+}
+
+/* ---------- navegacao: secoes, cidades e vistas ---------- */
+const ICONES = {
+  trabalho:"M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z",
+  rio:"M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z",
+  brasil:"M13.127 14.56l1.43-1.43 6.44 6.443L19.57 21zm4.293-5.73l2.86-2.86c-3.95-3.95-10.35-3.96-14.3-.02 3.93-1.3 8.31-.25 11.44 2.88zM5.95 5.98c-3.94 3.95-3.93 10.35.02 14.3l2.86-2.86C5.7 14.29 4.65 9.91 5.95 5.98zm.02-.02l-.01.01c-.38 3.01 1.17 6.88 4.3 10.02l5.73-5.73c-3.13-3.13-7.01-4.68-10.02-4.3z",
+  ferias:"M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z",
+  europa:"M4 10v7h3v-7H4zm6 0v7h3v-7h-3zM2 22h19v-3H2v3zm14-12v7h3v-7h-3zM11.5 1L2 6v2h19V6l-9.5-5z",
+};
+const VISTAS = [["resumo","Preços"], ["gastos","Gastos"], ["mapa","Quando ir"],
+                ["evolucao","Evolução"], ["cias","Companhias"]];
+let vistaAtiva = "resumo";
+const cidadesDe = cfg => cfg.lua ? Object.entries(LUA_CIDADES)
+                                 : cfg.destinos.map(d => [d, NOME[d]]);
+const nomeCidade = ia => GRUPOS[grupoAtivo].lua ? LUA_CIDADES[ia] : NOME[ia];
+function temGastos(){
+  const cfg = GRUPOS[grupoAtivo];
+  return !!cfg.lua && (!cidadeAtiva || !!GASTOS[cidadeAtiva]);
+}
+function montaNav(){
+  const nav = document.getElementById("abasGrupo");
+  nav.innerHTML = "";
+  for (const g of ORDEM_GRUPOS){
+    const cfg = GRUPOS[g];
+    const b = document.createElement("button");
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", g === grupoAtivo ? "true" : "false");
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONES[cfg.icone]}"/></svg><span>${cfg.nome}</span>`;
+    b.onclick = () => trocaCidade(g + "|");
+    nav.appendChild(b);
+  }
+  const cfg = GRUPOS[grupoAtivo];
+  const chips = document.getElementById("chipsCidade");
+  chips.innerHTML = "";
+  const cid = cidadesDe(cfg);
+  chips.style.display = cid.length > 1 ? "" : "none";
+  const poe = (v, t, ativa, marca) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (ativa ? " ativa" : "") + (marca ? " com-gastos" : "");
+    b.textContent = t;
+    b.onclick = () => trocaCidade(grupoAtivo + "|" + v);
+    chips.appendChild(b);
+  };
+  if (cid.length > 1){
+    poe("", "Todas", !cidadeAtiva);
+    for (const [ia, n] of cid) poe(ia, n, ia === cidadeAtiva, cfg.lua && !!GASTOS[ia]);
+  }
+  const at = chips.querySelector(".chip.ativa");
+  if (at) chips.scrollLeft = at.offsetLeft - chips.clientWidth / 2 + at.offsetWidth / 2;
+  const vs = document.getElementById("abasVista");
+  vs.innerHTML = "";
+  for (const [v, t] of VISTAS){
+    if (v === "gastos" && !temGastos()) continue;
+    const b = document.createElement("button");
+    b.className = "vista" + (v === vistaAtiva ? " ativa" : "");
+    b.textContent = t;
+    b.onclick = () => trocaVista(v);
+    vs.appendChild(b);
+  }
+  document.querySelectorAll("section[data-vista]").forEach(s =>
+    s.hidden = s.dataset.vista !== vistaAtiva);
 }
 function renderGrupo(){
   const cfg = GRUPOS[grupoAtivo];
+  if (vistaAtiva === "gastos" && !temGastos()) vistaAtiva = "resumo";
+  document.getElementById("tituloGrupo").textContent =
+    cidadeAtiva && cidadesDe(cfg).length > 1 ? nomeCidade(cidadeAtiva) : cfg.titulo;
   document.getElementById("subGrupo").textContent = cfg.sub;
   document.getElementById("palpite").innerHTML = cfg.palpite;
-  document.getElementById("filtroGrupo").textContent = cidadeAtiva
-    ? "painel " + cfg.nome + "; mostrando só " +
-      (cfg.lua ? LUA_CIDADES[cidadeAtiva] : NOME[cidadeAtiva])
-    : "painel " + cfg.nome + "; todas as cidades do grupo";
-  montaSelect();
+  montaNav();
   cartoes();
   abasMapa(); mapa();
   serieTemporal();
@@ -1162,8 +1378,15 @@ function renderGrupo(){
   abasCia(); porCia();
   insights();
   diretas();
+  gastos();
 }
-function trocaCidade(v){
+function trocaVista(v){
+  vistaAtiva = v;
+  try { localStorage.setItem("vista", v); } catch(e){}
+  renderGrupo();
+  window.scrollTo({top: 0});
+}
+function trocaCidade(v, vista){
   const [g, ia] = v.split("|");
   if (!GRUPOS[g]) return;
   grupoAtivo = g;
@@ -1171,17 +1394,23 @@ function trocaCidade(v){
   const cfg = GRUPOS[g];
   mapaDest = cidadeAtiva || cfg.padrao;
   ciaDest = mapaDest;
-  try { localStorage.setItem("cidade", v); } catch(e){}
+  if (vista) vistaAtiva = vista;
+  try { localStorage.setItem("cidade", v); localStorage.setItem("vista", vistaAtiva); } catch(e){}
   renderGrupo();
 }
 function trocaGrupo(g){ trocaCidade(g + "|"); }
 (function(){
-  let v = null;
-  try { v = localStorage.getItem("cidade"); } catch(e){}
+  let v = null, vi = null;
+  try { v = localStorage.getItem("cidade"); vi = localStorage.getItem("vista"); } catch(e){}
   if (v){
     const [g, ia] = v.split("|");
-    if (GRUPOS[g]){ grupoAtivo = g; cidadeAtiva = ia || null; }
+    if (GRUPOS[g]){
+      grupoAtivo = g;
+      cidadeAtiva = ia && cidadesDe(GRUPOS[g]).some(c => c[0] === ia) ? ia : null;
+    }
   }
+  if (grupoAtivo === "sp") cidadeAtiva = null;
+  if (vi && VISTAS.some(x => x[0] === vi)) vistaAtiva = vi;
   mapaDest = cidadeAtiva || GRUPOS[grupoAtivo].padrao; ciaDest = mapaDest;
 })();
 aplicaTema();

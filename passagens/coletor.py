@@ -50,17 +50,23 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 HISTORICO = os.path.join(AQUI, "historico.json")
 PUBLICADO = "https://rafaelcortopassi.pythonanywhere.com/passagens/historico.json"
 
-DESTINOS = ("LYS", "GVA", "LIS", "CGH", "SDU", "GIG")
+# Descanso no Brasil (28/12/2026, a pedido): Fortaleza, Recife, Joao Pessoa,
+# Fernando de Noronha, Natal, Maceio e Salvador. Sem viagem marcada, janela
+# rolante como as domesticas, estadias de 3 a 7 noites, 2 adultos.
+LAZER = ("FOR", "REC", "JPA", "FEN", "NAT", "MCZ", "SSA")
+DESTINOS = ("LYS", "GVA", "LIS", "CGH", "SDU", "GIG") + LAZER
 NOME_DESTINO = {"LYS": "Lyon", "GVA": "Genebra", "LIS": "Lisboa",
                 "CGH": "Congonhas", "SDU": "Santos Dumont", "GIG": "Galeão",
-                "CNF": "Belo Horizonte"}
+                "CNF": "Belo Horizonte", "FOR": "Fortaleza", "REC": "Recife",
+                "JPA": "João Pessoa", "FEN": "Fernando de Noronha",
+                "NAT": "Natal", "MCZ": "Maceió", "SSA": "Salvador"}
 ORIGEM = "BSB"
 # Passageiros por destino: so Congonhas e de 1 adulto; o resto, 2.
 ADULTOS = {"LYS": 2, "GVA": 2, "LIS": 2, "CGH": 1, "SDU": 2, "GIG": 2,
            "CNF": 2}
 # Rotas com cache de calendario no Google: lidas inteiras a cada rodada.
 # LYS e GVA nao tem cache e seguem no rodizio de buscas completas.
-CAL_DESTINOS = ("LIS", "CGH", "SDU", "GIG")
+CAL_DESTINOS = ("LIS", "CGH", "SDU", "GIG") + LAZER
 ROTATIVOS = ("LYS", "GVA")
 
 # Janela da viagem da EUROPA (fixa)
@@ -71,7 +77,7 @@ PARTIDA_FIM = VOLTA_MAX - timedelta(days=DUR_MIN)   # 2027-03-18
 
 # Janela ROLANTE das rotas domesticas: sem viagem marcada, a ideia e enxergar
 # quando esta barato para ir. Anda um dia por dia, sozinha.
-DOMESTICOS = ("CGH", "SDU", "GIG")
+DOMESTICOS = ("CGH", "SDU", "GIG") + LAZER
 ROL_DIAS = 120                     # horizonte de partidas (~4 meses)
 ROL_DUR_MIN, ROL_DUR_MAX = 2, 7    # noites (escapada curta a uma semana)
 
@@ -140,7 +146,8 @@ def janela(dest):
     if dest in DOMESTICOS:
         ini = agora().date() + timedelta(days=1)
         fim = ini + timedelta(days=ROL_DIAS - 1)
-        return ini, fim, fim + timedelta(days=ROL_DUR_MAX), ROL_DUR_MIN, ROL_DUR_MAX
+        dmin = 3 if dest in LAZER else ROL_DUR_MIN
+        return ini, fim, fim + timedelta(days=ROL_DUR_MAX), dmin, ROL_DUR_MAX
     if dest in LUA_ROTAS or dest in ROTA_EXTRA:
         return LUA_INI, LUA_FIM, LUA_VOLTA_MAX, LUA_DMIN, LUA_DMAX
     return PARTIDA_INI, PARTIDA_FIM, VOLTA_MAX, DUR_MIN, DUR_MAX
@@ -892,6 +899,8 @@ def rodada():
             if RPC_BARRADA and dest in SEM_PAGINA:
                 continue          # sem RPC nao ha porta para esta rota
             n = MELHORES_POR_DESTINO if dest != "LIS" else MELHORES_POR_DESTINO * 2
+            if dest in LAZER:
+                n = 2         # sete destinos novos: sonda curta para caber na rodada
             sondados = 0
             melhor_da_sonda = None
             for ida, volta in melhores_conhecidos(h, dest, n):
