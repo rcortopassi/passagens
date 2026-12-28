@@ -51,15 +51,16 @@ HISTORICO = os.path.join(AQUI, "historico.json")
 PUBLICADO = "https://rafaelcortopassi.pythonanywhere.com/passagens/historico.json"
 
 # Descanso no Brasil (28/12/2026, a pedido): Fortaleza, Recife, Joao Pessoa,
-# Fernando de Noronha, Natal, Maceio e Salvador. Sem viagem marcada, janela
+# Fernando de Noronha, Natal, Maceio, Salvador e Florianopolis. Sem viagem marcada, janela
 # rolante como as domesticas, estadias de 3 a 7 noites, 2 adultos.
-LAZER = ("FOR", "REC", "JPA", "FEN", "NAT", "MCZ", "SSA")
+LAZER = ("FOR", "REC", "JPA", "FEN", "NAT", "MCZ", "SSA", "FLN")
 DESTINOS = ("LYS", "GVA", "LIS", "CGH", "SDU", "GIG") + LAZER
 NOME_DESTINO = {"LYS": "Lyon", "GVA": "Genebra", "LIS": "Lisboa",
                 "CGH": "Congonhas", "SDU": "Santos Dumont", "GIG": "Galeão",
                 "CNF": "Belo Horizonte", "FOR": "Fortaleza", "REC": "Recife",
                 "JPA": "João Pessoa", "FEN": "Fernando de Noronha",
-                "NAT": "Natal", "MCZ": "Maceió", "SSA": "Salvador"}
+                "NAT": "Natal", "MCZ": "Maceió", "SSA": "Salvador",
+                "FLN": "Florianópolis"}
 ORIGEM = "BSB"
 # Passageiros por destino: so Congonhas e de 1 adulto; o resto, 2.
 ADULTOS = {"LYS": 2, "GVA": 2, "LIS": 2, "CGH": 1, "SDU": 2, "GIG": 2,

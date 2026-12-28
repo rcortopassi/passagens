@@ -22,12 +22,12 @@ BASE = Path(__file__).parent
 sys.path.insert(0, str(BASE))
 
 DESTINOS = ("LYS", "GVA", "LIS", "CGH", "SDU", "GIG",
-            "FOR", "REC", "JPA", "FEN", "NAT", "MCZ", "SSA")
+            "FOR", "REC", "JPA", "FEN", "NAT", "MCZ", "SSA", "FLN")
 NOME = {"LYS": "Lyon", "GVA": "Genebra", "LIS": "Lisboa",
         "CGH": "Congonhas", "SDU": "Santos Dumont", "GIG": "Galeão",
         "CNF": "Belo Horizonte", "FOR": "Fortaleza", "REC": "Recife",
         "JPA": "João Pessoa", "FEN": "Fernando de Noronha", "NAT": "Natal",
-        "MCZ": "Maceió", "SSA": "Salvador"}
+        "MCZ": "Maceió", "SSA": "Salvador", "FLN": "Florianópolis"}
 FOLGA = 0.97
 BASE_MINIMA_DIAS = 14
 REPO = "rcortopassi/passagens"

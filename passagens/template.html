@@ -314,11 +314,11 @@ const NOME = {LYS:"Lyon", GVA:"Genebra", LIS:"Lisboa",
               CGH:"Congonhas", SDU:"Santos Dumont", GIG:"Galeão",
               FOR:"Fortaleza", REC:"Recife", JPA:"João Pessoa",
               FEN:"Fernando de Noronha", NAT:"Natal", MCZ:"Maceió",
-              SSA:"Salvador"};
+              SSA:"Salvador", FLN:"Florianópolis"};
 const COR = {LYS:"#1d5c8f", GVA:"#2e7d4f", LIS:"#b0701c",
              CGH:"#1d5c8f", SDU:"#1d5c8f", GIG:"#2e7d4f"};
 const ADULTOS = {LYS:2, GVA:2, LIS:2, CGH:1, SDU:2, GIG:2,
-  FOR:2, REC:2, JPA:2, FEN:2, NAT:2, MCZ:2, SSA:2};
+  FOR:2, REC:2, JPA:2, FEN:2, NAT:2, MCZ:2, SSA:2, FLN:2};
 // Aba Lua de mel: 11 cidades x 3 origens. A chave embute a origem quando nao
 // e BSB ("GRU:FCO" = Guarulhos para Roma). GRU2/GIG2 sao o posicionamento
 // BSB<->hub, 2 adultos, sondado nas mesmas datas da melhor oferta.
@@ -407,10 +407,10 @@ const GRUPOS = {
         "as partidas do 1º semestre) como evento de maior chance."},
 };
 GRUPOS.brasil = {nome:"Brasil", icone:"brasil", titulo:"Descanso no Brasil",
-  destinos:["FOR","REC","JPA","FEN","NAT","MCZ","SSA"], padrao:"FOR",
+  destinos:["FOR","REC","JPA","FEN","NAT","MCZ","SSA","FLN"], padrao:"FOR",
   durMin:3, durMax:7,
-  sub:"Brasília (BSB) para o litoral do Nordeste: Fortaleza, Recife, João " +
-      "Pessoa, Fernando de Noronha, Natal, Maceió e Salvador; ida e volta, " +
+  sub:"Brasília (BSB) para o litoral: Fortaleza, Recife, João Pessoa, " +
+      "Fernando de Noronha, Natal, Maceió, Salvador e Florianópolis; ida e volta, " +
       "2 adultos, econômica. Sem viagem marcada: o painel vigia os próximos " +
       "4 meses, estadias de 3 a 7 noites, para ir quando estiver barato; a " +
       "janela anda sozinha todo dia.",
@@ -419,7 +419,9 @@ GRUPOS.brasil = {nome:"Brasil", icone:"brasil", titulo:"Descanso no Brasil",
       "pela medição): o Nordeste é mais caro de dezembro ao Carnaval e em " +
       "julho; as janelas baratas costumam ser de março a junho e de agosto " +
       "a novembro, fora dos feriados prolongados. Noronha tem poucos voos e " +
-      "preço alto o ano todo; o que varia mais é a disponibilidade. Comprar " +
+      "preço alto o ano todo; o que varia mais é a disponibilidade. " +
+      "Florianópolis segue o verão do Sul: cara de dezembro a fevereiro, " +
+      "barata no inverno. Comprar " +
       "de 1 a 3 meses antes costuma pegar os menores preços."};
 const ORDEM_GRUPOS = ["sp", "rio", "brasil", "lua", "europa"];
 const TODOS = Object.values(GRUPOS).flatMap(g=>g.destinos);
