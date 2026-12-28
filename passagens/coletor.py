@@ -54,20 +54,25 @@ PUBLICADO = "https://rafaelcortopassi.pythonanywhere.com/passagens/historico.jso
 # Fernando de Noronha, Natal, Maceio, Salvador e Florianopolis. Sem viagem marcada, janela
 # rolante como as domesticas, estadias de 3 a 7 noites, 2 adultos.
 LAZER = ("FOR", "REC", "JPA", "FEN", "NAT", "MCZ", "SSA", "FLN")
-DESTINOS = ("LYS", "GVA", "LIS", "CGH", "SDU", "GIG") + LAZER
+# Europa, mesma janela de jan-mar/2027 (28/12/2026, a pedido): Roma, Paris e
+# Atenas. Roma e Paris levam o prefixo "BSB:" para nao dividir a serie com
+# as rotas FCO e CDG da aba Ferias, que tem outra janela (2027 inteiro).
+EUROPA_NOVOS = ("BSB:FCO", "BSB:CDG", "ATH")
+DESTINOS = ("LYS", "GVA", "LIS", "CGH", "SDU", "GIG") + LAZER + EUROPA_NOVOS
 NOME_DESTINO = {"LYS": "Lyon", "GVA": "Genebra", "LIS": "Lisboa",
                 "CGH": "Congonhas", "SDU": "Santos Dumont", "GIG": "Galeão",
                 "CNF": "Belo Horizonte", "FOR": "Fortaleza", "REC": "Recife",
                 "JPA": "João Pessoa", "FEN": "Fernando de Noronha",
                 "NAT": "Natal", "MCZ": "Maceió", "SSA": "Salvador",
-                "FLN": "Florianópolis"}
+                "FLN": "Florianópolis", "BSB:FCO": "Roma", "BSB:CDG": "Paris",
+                "ATH": "Atenas"}
 ORIGEM = "BSB"
 # Passageiros por destino: so Congonhas e de 1 adulto; o resto, 2.
 ADULTOS = {"LYS": 2, "GVA": 2, "LIS": 2, "CGH": 1, "SDU": 2, "GIG": 2,
            "CNF": 2}
 # Rotas com cache de calendario no Google: lidas inteiras a cada rodada.
 # LYS e GVA nao tem cache e seguem no rodizio de buscas completas.
-CAL_DESTINOS = ("LIS", "CGH", "SDU", "GIG") + LAZER
+CAL_DESTINOS = ("LIS", "CGH", "SDU", "GIG") + LAZER + EUROPA_NOVOS
 ROTATIVOS = ("LYS", "GVA")
 
 # Janela da viagem da EUROPA (fixa)
@@ -900,6 +905,8 @@ def rodada():
             if RPC_BARRADA and dest in SEM_PAGINA:
                 continue          # sem RPC nao ha porta para esta rota
             n = MELHORES_POR_DESTINO if dest != "LIS" else MELHORES_POR_DESTINO * 2
+            if dest in EUROPA_NOVOS:
+                n = 3
             if dest in LAZER:
                 n = 2         # sete destinos novos: sonda curta para caber na rodada
             sondados = 0

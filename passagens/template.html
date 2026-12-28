@@ -281,7 +281,7 @@ de datas e calendário de preços onde a rota tem cache). O preço é o da tarif
 mais barata da econômica; em geral NÃO inclui bagagem despachada nas tarifas
 básicas de algumas companhias, e o mercado brasileiro do Google não permite
 filtrar por mala. Antes de comprar, conferir a franquia no site da companhia.</p>
-<p><b>Leituras.</b> Lisboa, Congonhas, Santos Dumont, Galeão e os destinos de
+<p><b>Leituras.</b> Lisboa, Roma, Paris, Atenas, Congonhas, Santos Dumont, Galeão e os destinos de
 descanso no Brasil são lidos pelo calendário de preços do Google, inteiros a
 cada rodada. Lyon e Genebra não têm cache de calendário nem no site oficial:
 são lidas por busca completa, em rodízio de pares de datas, então cada célula
@@ -314,11 +314,13 @@ const NOME = {LYS:"Lyon", GVA:"Genebra", LIS:"Lisboa",
               CGH:"Congonhas", SDU:"Santos Dumont", GIG:"Galeão",
               FOR:"Fortaleza", REC:"Recife", JPA:"João Pessoa",
               FEN:"Fernando de Noronha", NAT:"Natal", MCZ:"Maceió",
-              SSA:"Salvador", FLN:"Florianópolis"};
+              SSA:"Salvador", FLN:"Florianópolis",
+              "BSB:FCO":"Roma", "BSB:CDG":"Paris", ATH:"Atenas"};
 const COR = {LYS:"#1d5c8f", GVA:"#2e7d4f", LIS:"#b0701c",
              CGH:"#1d5c8f", SDU:"#1d5c8f", GIG:"#2e7d4f"};
 const ADULTOS = {LYS:2, GVA:2, LIS:2, CGH:1, SDU:2, GIG:2,
-  FOR:2, REC:2, JPA:2, FEN:2, NAT:2, MCZ:2, SSA:2, FLN:2};
+  FOR:2, REC:2, JPA:2, FEN:2, NAT:2, MCZ:2, SSA:2, FLN:2,
+  "BSB:FCO":2, "BSB:CDG":2, ATH:2};
 // Aba Lua de mel: 11 cidades x 3 origens. A chave embute a origem quando nao
 // e BSB ("GRU:FCO" = Guarulhos para Roma). GRU2/GIG2 sao o posicionamento
 // BSB<->hub, 2 adultos, sondado nas mesmas datas da melhor oferta.
@@ -343,9 +345,9 @@ ADULTOS.GRU2 = 2; ADULTOS.GIG2 = 2;
 const ROTA_EXTRA = {GRU2:["BSB","GRU"], GIG2:["BSB","GIG"]};
 const rotaDe = k => ROTA_EXTRA[k] || (k.includes(":") ? k.split(":") : ["BSB", k]);
 const GRUPOS = {
-  europa: {nome:"Europa", icone:"europa", titulo:"Europa, janeiro a março de 2027", destinos:["LYS","GVA","LIS"], padrao:"LIS",
+  europa: {nome:"Europa", icone:"europa", titulo:"Europa, janeiro a março de 2027", destinos:["LYS","GVA","LIS","BSB:FCO","BSB:CDG","ATH"], padrao:"LIS",
     durMin:7, durMax:14, fixo:["2027-01-01","2027-03-18"],
-    sub:"Brasília (BSB) para Lyon, Genebra e Lisboa; ida e volta, 2 adultos, " +
+    sub:"Brasília (BSB) para Lyon, Genebra, Lisboa, Roma, Paris e Atenas; ida e volta, 2 adultos, " +
         "econômica; partidas de 01/01/2027 a 18/03/2027 com volta até " +
         "25/03/2027 (estadia de 7 a 14 noites). Preços em reais, TOTAL para " +
         "os dois passageiros.",
@@ -435,7 +437,7 @@ let cidadeAtiva = null;
 const iataDe = k => k.includes(":") ? k.split(":")[1] : k;
 const DEST = () => {
   const d = GRUPOS[grupoAtivo].destinos;
-  return cidadeAtiva ? d.filter(k => iataDe(k) === cidadeAtiva) : d;
+  return cidadeAtiva ? d.filter(k => k === cidadeAtiva || iataDe(k) === cidadeAtiva) : d;
 };
 const luaCidades = () => Object.keys(LUA_CIDADES)
   .filter(ia => !cidadeAtiva || ia === cidadeAtiva);
