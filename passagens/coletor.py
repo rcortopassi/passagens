@@ -110,13 +110,16 @@ FIXOS = {}
 # ([7,12] volta vazio; so [dur,dur] funciona), por isso a grade e fatiada.
 # Cancun (CUN) e Sao Francisco (SFO) entraram em 28/12/2026, a pedido.
 LUA_IATAS = ("FCO", "MXP", "CDG", "MAD", "BCN", "BER", "FRA", "LAX", "YYZ",
-             "CUN", "SFO")
+             "CUN", "SFO",
+             # Havai (28/12/2026): Maui, Kauai, Honolulu, Kona e Hilo; no painel
+             # os cinco aeroportos aparecem juntos, numa cidade so ("Havai").
+             "OGG", "LIH", "HNL", "KOA", "ITO")
 LUA_ROTAS = tuple(f"{p}{d}" for p in ("", "GRU:", "GIG:") for d in LUA_IATAS)
 LUA_INI, LUA_FIM = date(2027, 1, 1), date(2027, 11, 30)
 LUA_VOLTA_MAX = date(2027, 12, 12)
 LUA_DMIN, LUA_DMAX = 7, 12
 # Janelas-trimestre do radar; cada rodada le UMA (janela, duracao) para todas
-# as 33 rotas, e a grade inteira (4 janelas x 6 duracoes) se renova a cada 24
+# as 48 rotas, e a grade inteira (4 janelas x 6 duracoes) se renova a cada 24
 # rodadas, ou seja, diariamente com a coleta horaria.
 LUA_JANELAS = ((date(2027, 1, 1), date(2027, 3, 31)),
                (date(2027, 4, 1), date(2027, 6, 30)),
@@ -828,8 +831,8 @@ def rodada():
         time.sleep(3 + random.random() * 3)
 
     # 1d) Radar da aba Lua de mel: uma fatia (janela-trimestre, duracao) por
-    # rodada, para as 33 rotas. Fatiado porque a RPC rejeita faixa de duracao
-    # e porque 33 rotas x 6 duracoes x 4 janelas numa rodada so estourariam o
+    # rodada, para as 48 rotas. Fatiado porque a RPC rejeita faixa de duracao
+    # e porque 48 rotas x 6 duracoes x 4 janelas numa rodada so estourariam o
     # tempo; assim cada rodada custa ~27 chamadas e a grade inteira se renova
     # a cada 24 rodadas.
     fatias = [(w, dur) for w in range(len(LUA_JANELAS))

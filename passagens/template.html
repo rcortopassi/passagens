@@ -286,8 +286,8 @@ descanso no Brasil são lidos pelo calendário de preços do Google, inteiros a
 cada rodada. Lyon e Genebra não têm cache de calendário nem no site oficial:
 são lidas por busca completa, em rodízio de pares de datas, então cada célula
 do mapa tem uma idade; o painel a mostra. Preço vigente é o da última rodada;
-leitura velha fica marcada. A seção Férias varre 33 rotas (11 cidades por 3
-origens): cada rodada lê uma fatia (trimestre e duração) e a grade inteira de
+leitura velha fica marcada. A seção Férias varre 48 rotas (16 aeroportos por 3
+origens; os cinco do Havaí aparecem juntos): cada rodada lê uma fatia (trimestre e duração) e a grade inteira de
 2027 se renova a cada 24 rodadas, mais a sonda horária dos 6 pares mais
 baratos do grupo com o posicionamento BSB nas mesmas datas.</p>
 <p><b>Conferência direta.</b> Para Congonhas, o painel também lê na mesma
@@ -321,12 +321,15 @@ const COR = {LYS:"#1d5c8f", GVA:"#2e7d4f", LIS:"#b0701c",
 const ADULTOS = {LYS:2, GVA:2, LIS:2, CGH:1, SDU:2, GIG:2,
   FOR:2, REC:2, JPA:2, FEN:2, NAT:2, MCZ:2, SSA:2, FLN:2,
   "BSB:FCO":2, "BSB:CDG":2, ATH:2};
-// Aba Lua de mel: 11 cidades x 3 origens. A chave embute a origem quando nao
+// Aba Ferias: 16 aeroportos x 3 origens (os 5 do Havai formam uma cidade so). A chave embute a origem quando nao
 // e BSB ("GRU:FCO" = Guarulhos para Roma). GRU2/GIG2 sao o posicionamento
 // BSB<->hub, 2 adultos, sondado nas mesmas datas da melhor oferta.
 const LUA_CIDADES = {FCO:"Roma", MXP:"Milão", CDG:"Paris", MAD:"Madri",
   BCN:"Barcelona", BER:"Berlim", FRA:"Frankfurt", LAX:"Los Angeles",
-  YYZ:"Toronto", CUN:"Cancún", SFO:"São Francisco"};
+  YYZ:"Toronto", CUN:"Cancún", SFO:"São Francisco",
+  OGG:"Maui", LIH:"Kauaʻi", HNL:"Honolulu", KOA:"Kona", ITO:"Hilo"};
+// Havai: cinco aeroportos numa cidade so (chip "Havaí", cidadeAtiva "HAVAI").
+const HAVAI = ["OGG", "LIH", "HNL", "KOA", "ITO"];
 const CORC = {FCO:"#b3382e", MXP:"#7b5ea7", CDG:"#1d5c8f", MAD:"#b0701c",
   BCN:"#2e7d4f", BER:"#54524d", FRA:"#0e7490", LAX:"#b0487e", YYZ:"#4d7c0f",
   CUN:"#92400e", SFO:"#155e75"};
@@ -391,7 +394,7 @@ const GRUPOS = {
     sub:"Caça à oportunidade para a viagem do casal em 2027: Roma é o alvo " +
         "(com Milão como porta alternativa da Itália), comparada com Paris, " +
         "Madri, Barcelona, Berlim, Frankfurt, Los Angeles, São Francisco, " +
-        "Toronto e Cancún, a " +
+        "Toronto, Cancún e Havaí (Maui, Kauaʻi, Honolulu, Kona e Hilo), a " +
         "partir de Brasília, São Paulo (GRU) e Rio (GIG). Ida e volta, 2 " +
         "adultos, econômica, 7 a 12 noites, partidas de janeiro a novembro " +
         "de 2027. Quando a melhor oferta sai de GRU ou do Galeão, o painel " +
@@ -434,13 +437,14 @@ let grupoAtivo = "sp";   // abre em Sao Paulo (pedido de 02/10/2026)
 // nos grupos domesticos e Europa a cidade e a sigla do destino; na Baby Moon
 // e a sigla da cidade, somando as tres origens.
 let cidadeAtiva = null;
+const naCidade = ia => cidadeAtiva === "HAVAI" ? HAVAI.includes(ia) : ia === cidadeAtiva;
 const iataDe = k => k.includes(":") ? k.split(":")[1] : k;
 const DEST = () => {
   const d = GRUPOS[grupoAtivo].destinos;
-  return cidadeAtiva ? d.filter(k => k === cidadeAtiva || iataDe(k) === cidadeAtiva) : d;
+  return cidadeAtiva ? d.filter(k => k === cidadeAtiva || naCidade(iataDe(k))) : d;
 };
 const luaCidades = () => Object.keys(LUA_CIDADES)
-  .filter(ia => !cidadeAtiva || ia === cidadeAtiva);
+  .filter(ia => !cidadeAtiva || naCidade(ia));
 const BASE_DIA = new Date(Date.UTC(2026,7,1));   // 2026-08-01
 const fmt = n => "R$ " + Math.round(n).toLocaleString("pt-BR");
 // tfs do Google Voos (protobuf minimo), para o link "abrir no Google Voos"
@@ -1228,20 +1232,32 @@ diagnostico();
 const CENARIO = "Natal e Réveillon: 14 noites, de 20/12/2027 a 03/01/2028, 2 adultos";
 const GASTOS = {
   SFO: {titulo:"Pacific Grove e Carmel, chegando por São Francisco",
-    obs:"São Francisco fica a cerca de 2 horas de estrada de Pacific Grove; dá para ir direto do aeroporto.",
+    ref:"Na lua de mel, São Paulo a Los Angeles nessas datas saiu por R$ 11.555.",
+    obs:"São Francisco fica a cerca de 2 horas de estrada de Pacific Grove; dá para ir direto do aeroporto. Base: o que a lua de mel custou na Califórnia.",
     itens:[
       ["Hospedagem", 23000, 27000, "14 noites em pousada do padrão do Gosby House (cerca de R$ 1.770 a diária nesta viagem); a semana do Réveillon puxa para cima."],
       ["Carro e gasolina", 8000, 8000, "SUV médio a cerca de US$ 90 por dia, com seguro, mais uns US$ 150 de gasolina."],
       ["Refeições", 14000, 18000, "De US$ 180 a 230 por dia para os dois, com imposto e gorjeta; foi o ritmo de Pacific Grove e Carmel."],
       ["Passeios e extras", 2000, 2000, "17-Mile Drive, Point Lobos, aquário, estacionamentos e gorjetas."]]},
   LAX: {titulo:"Pacific Grove e Carmel, chegando por Los Angeles",
-    obs:"Los Angeles fica a 5 ou 6 horas de estrada; por isso entra uma noite perto do aeroporto em cada ponta.",
+    ref:"Na lua de mel, São Paulo a Los Angeles nessas datas saiu por R$ 11.555.",
+    obs:"Los Angeles fica a 5 ou 6 horas de estrada; por isso entra uma noite perto do aeroporto em cada ponta. Base: o que a lua de mel custou na Califórnia.",
     itens:[
       ["Hospedagem", 23000, 27000, "14 noites em pousada do padrão do Gosby House (cerca de R$ 1.770 a diária nesta viagem); a semana do Réveillon puxa para cima."],
       ["Noites no aeroporto", 2100, 2100, "2 noites no Holiday Inn do aeroporto de Los Angeles, uma na chegada e uma na volta."],
       ["Carro e gasolina", 8500, 8500, "SUV médio a cerca de US$ 90 por dia, com seguro, mais uns US$ 230 de gasolina (a estrada é mais longa)."],
       ["Refeições", 14000, 18000, "De US$ 180 a 230 por dia para os dois, com imposto e gorjeta."],
       ["Passeios e extras", 2000, 2000, "17-Mile Drive, Point Lobos, aquário, estacionamentos e gorjetas."]]},
+  HAVAI: {titulo:"Havaí: Maui e Kauaʻi",
+    ref:"Na lua de mel, chegar ao Havaí e voltar custou cerca de R$ 23.100 (São Paulo a Los Angeles R$ 11.555, Los Angeles a Honolulu R$ 4.779 e Kona a Los Angeles R$ 6.783).",
+    obs:"Base: o que a lua de mel custou em Oʻahu e na Ilha do Havaí (11 noites), levado para 14 noites. Hotel e carro foram rateados do pacote da agência, então são aproximados; Maui costuma ser um pouco mais cara que a média usada.",
+    itens:[
+      ["Hospedagem", 27000, 31000, "14 noites à média da viagem (cerca de R$ 2.050 a diária entre Ambassador, Hilo Hawaiian e Outrigger Kona)."],
+      ["Taxas de resort e estacionamento", 4300, 4300, "Cerca de US$ 54 por noite, cobrados no hotel fora da diária; foi o que saiu nesta viagem."],
+      ["Carro e gasolina", 9000, 14500, "O Jeep 4x4 saiu por cerca de R$ 1.040 por dia com gasolina; um SUV comum fica na ponta de baixo."],
+      ["Voo entre ilhas", 2500, 2500, "Um trecho para os dois, com as malas (Honolulu a Hilo custou R$ 2.188, mais US$ 60 de bagagem)."],
+      ["Refeições", 12500, 15000, "Cerca de US$ 160 por dia para os dois, com imposto e gorjeta; foi o ritmo do Havaí."],
+      ["Passeios e extras", 3500, 4500, "Ingressos de parques, aplicativo, protetor e gorjetas, a uns US$ 45 por dia; Haleakalā e Nā Pali puxam para cima."]]},
   CUN: {titulo:"Cancún, resort tudo incluído",
     obs:"Sem dado próprio: faixa estimada para resort de padrão médio a alto nessa semana (US$ 450 a 700 por noite). Nenhum hotel foi cotado.",
     itens:[
@@ -1250,12 +1266,13 @@ const GASTOS = {
       ["Passeios e extras", 4000, 5000, "Chichén Itzá, Isla Mujeres, cenotes e gorjetas."]]},
 };
 const faixa = (a, b) => a === b ? fmt(a) : fmt(a) + " a " + fmt(b);
-function passagemDe(ia){
+function passagemDe(cid){
   let m = null;
-  for (const pfx of ["", "GRU:", "GIG:"]){
-    const v = vigenteDe(pfx + ia);
-    if (v && (!m || v.preco < m.preco)) m = {...v, k: pfx + ia};
-  }
+  for (const ia of (cid === "HAVAI" ? HAVAI : [cid]))
+    for (const pfx of ["", "GRU:", "GIG:"]){
+      const v = vigenteDe(pfx + ia);
+      if (v && (!m || v.preco < m.preco)) m = {...v, k: pfx + ia};
+    }
   return m;
 }
 function somaGastos(ia){
@@ -1295,14 +1312,14 @@ function gastos(){
     const volta = new Date(ida + "T12:00:00Z"); volta.setUTCDate(volta.getUTCDate() + +durS);
     html += linha("Passagem (referência)", `<a class="compra" href="${linkGoogle(p.k, ida, dstr(volta))}" target="_blank" rel="noopener">${fmt(p.preco)}</a>`,
       100 * p.preco / teto,
-      `Menor preço de hoje no painel: ${NOME[p.k]}, ${dbr(ida)} a ${dbr(dstr(volta))}, só o voo. As datas do Natal de 2027 ainda não estão à venda (abrem por volta de fevereiro de 2027); na lua de mel, São Paulo a Los Angeles nessas datas saiu por R$ 11.555.`,
+      `Menor preço de hoje no painel: ${NOME[p.k]}, ${dbr(ida)} a ${dbr(dstr(volta))}, só o voo. As datas do Natal de 2027 ainda não estão à venda (abrem por volta de fevereiro de 2027). ${g.ref || ""}`,
       "var(--fraco)");
   } else {
     html += linha("Passagem", "sem leitura", 0,
-      "O painel ainda não leu preço para esta cidade; as datas do Natal de 2027 abrem por volta de fevereiro de 2027. Na lua de mel, São Paulo a Los Angeles nessas datas saiu por R$ 11.555.", "var(--fraco)");
+      "O painel ainda não leu preço para esta cidade; as datas do Natal de 2027 abrem por volta de fevereiro de 2027. " + (g.ref || ""), "var(--fraco)");
   }
   for (const [cat, mi, ma, nota] of g.itens) html += linha(cat, faixa(mi, ma), 100 * ma / teto, nota);
-  html += `<p class="nota">${g.obs} Base da conta: o que a lua de mel de dezembro de 2026 custou na Califórnia, a R$ 5,68 por dólar. É estimativa para planejar, não cotação.</p>`;
+  html += `<p class="nota">${g.obs} Valores a R$ 5,68 por dólar. É estimativa para planejar, não cotação.</p>`;
   el.innerHTML = html;
 }
 
@@ -1317,9 +1334,9 @@ const ICONES = {
 const VISTAS = [["resumo","Preços"], ["gastos","Gastos"], ["mapa","Quando ir"],
                 ["evolucao","Evolução"], ["cias","Companhias"]];
 let vistaAtiva = "resumo";
-const cidadesDe = cfg => cfg.lua ? Object.entries(LUA_CIDADES)
+const cidadesDe = cfg => cfg.lua ? [...Object.entries(LUA_CIDADES).filter(c => !HAVAI.includes(c[0])), ["HAVAI", "Havaí"]]
                                  : cfg.destinos.map(d => [d, NOME[d]]);
-const nomeCidade = ia => GRUPOS[grupoAtivo].lua ? LUA_CIDADES[ia] : NOME[ia];
+const nomeCidade = ia => ia === "HAVAI" ? "Havaí" : GRUPOS[grupoAtivo].lua ? LUA_CIDADES[ia] : NOME[ia];
 function temGastos(){
   const cfg = GRUPOS[grupoAtivo];
   return !!cfg.lua && (!cidadeAtiva || !!GASTOS[cidadeAtiva]);
@@ -1396,7 +1413,7 @@ function trocaCidade(v, vista){
   grupoAtivo = g;
   cidadeAtiva = ia || null;
   const cfg = GRUPOS[g];
-  mapaDest = cidadeAtiva || cfg.padrao;
+  mapaDest = cidadeAtiva === "HAVAI" ? "OGG" : cidadeAtiva || cfg.padrao;
   ciaDest = mapaDest;
   if (vista) vistaAtiva = vista;
   try { localStorage.setItem("cidade", v); localStorage.setItem("vista", vistaAtiva); } catch(e){}
@@ -1415,7 +1432,7 @@ function trocaGrupo(g){ trocaCidade(g + "|"); }
   }
   if (grupoAtivo === "sp") cidadeAtiva = null;
   if (vi && VISTAS.some(x => x[0] === vi)) vistaAtiva = vi;
-  mapaDest = cidadeAtiva || GRUPOS[grupoAtivo].padrao; ciaDest = mapaDest;
+  mapaDest = cidadeAtiva === "HAVAI" ? "OGG" : cidadeAtiva || GRUPOS[grupoAtivo].padrao; ciaDest = mapaDest;
 })();
 aplicaTema();
 renderGrupo();
