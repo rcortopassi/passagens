@@ -54,25 +54,20 @@ PUBLICADO = "https://rafaelcortopassi.pythonanywhere.com/passagens/historico.jso
 # Fernando de Noronha, Natal, Maceio, Salvador e Florianopolis. Sem viagem marcada, janela
 # rolante como as domesticas, estadias de 3 a 7 noites, 2 adultos.
 LAZER = ("FOR", "REC", "JPA", "FEN", "NAT", "MCZ", "SSA", "FLN")
-# Europa, mesma janela de jan-mar/2027 (28/12/2026, a pedido): Roma, Paris e
-# Atenas. Roma e Paris levam o prefixo "BSB:" para nao dividir a serie com
-# as rotas FCO e CDG da aba Ferias, que tem outra janela (2027 inteiro).
-EUROPA_NOVOS = ("BSB:FCO", "BSB:CDG", "ATH")
-DESTINOS = ("LYS", "GVA", "LIS", "CGH", "SDU", "GIG") + LAZER + EUROPA_NOVOS
+DESTINOS = ("LYS", "GVA", "LIS", "CGH", "SDU", "GIG") + LAZER
 NOME_DESTINO = {"LYS": "Lyon", "GVA": "Genebra", "LIS": "Lisboa",
                 "CGH": "Congonhas", "SDU": "Santos Dumont", "GIG": "Galeão",
                 "CNF": "Belo Horizonte", "FOR": "Fortaleza", "REC": "Recife",
                 "JPA": "João Pessoa", "FEN": "Fernando de Noronha",
                 "NAT": "Natal", "MCZ": "Maceió", "SSA": "Salvador",
-                "FLN": "Florianópolis", "BSB:FCO": "Roma", "BSB:CDG": "Paris",
-                "ATH": "Atenas"}
+                "FLN": "Florianópolis"}
 ORIGEM = "BSB"
 # Passageiros por destino: so Congonhas e de 1 adulto; o resto, 2.
 ADULTOS = {"LYS": 2, "GVA": 2, "LIS": 2, "CGH": 1, "SDU": 2, "GIG": 2,
            "CNF": 2}
 # Rotas com cache de calendario no Google: lidas inteiras a cada rodada.
 # LYS e GVA nao tem cache e seguem no rodizio de buscas completas.
-CAL_DESTINOS = ("LIS", "CGH", "SDU", "GIG") + LAZER + EUROPA_NOVOS
+CAL_DESTINOS = ("LIS", "CGH", "SDU", "GIG") + LAZER
 ROTATIVOS = ("LYS", "GVA")
 
 # Janela da viagem da EUROPA (fixa)
@@ -113,14 +108,16 @@ LUA_IATAS = ("FCO", "MXP", "CDG", "MAD", "BCN", "BER", "FRA", "LAX", "YYZ",
              "CUN", "SFO",
              # Havai (28/12/2026): Maui, Kauai, Honolulu, Kona e Hilo; no painel
              # os cinco aeroportos aparecem juntos, numa cidade so ("Havai").
-             "OGG", "LIH", "HNL", "KOA", "ITO")
+             "OGG", "LIH", "HNL", "KOA", "ITO",
+             # 01/01/2027: o painel passou a ser por regiao. Lisboa e Atenas entram
+             # tambem por GRU e GIG; Buenos Aires, Lima, Montevideu e Santiago, novos.
+             "LIS", "ATH", "EZE", "LIM", "MVD", "SCL")
 LUA_ROTAS = tuple(f"{p}{d}" for p in ("", "GRU:", "GIG:") for d in LUA_IATAS)
 LUA_INI, LUA_FIM = date(2027, 1, 1), date(2027, 11, 30)
 LUA_VOLTA_MAX = date(2027, 12, 12)
 LUA_DMIN, LUA_DMAX = 7, 12
-# Janelas-trimestre do radar; cada rodada le UMA (janela, duracao) para todas
-# as 48 rotas, e a grade inteira (4 janelas x 6 duracoes) se renova a cada 24
-# rodadas, ou seja, diariamente com a coleta horaria.
+# Janelas-trimestre do radar. A grade e de tarefas (rota, janela, duracao),
+# lidas LUA_POR_RODADA por rodada, em rodizio (ver o orcamento mais abaixo).
 LUA_JANELAS = ((date(2027, 1, 1), date(2027, 3, 31)),
                (date(2027, 4, 1), date(2027, 6, 30)),
                (date(2027, 7, 1), date(2027, 9, 30)),
@@ -165,7 +162,25 @@ def janela(dest):
 BASE_DIA = date(2026, 8, 1)
 
 # Quantas buscas completas rotativas por destino sem calendario, por rodada
-ROTATIVAS_POR_DESTINO = 12
+ROTATIVAS_POR_DESTINO = 6
+
+# ORCAMENTO POR RODADA (01/01/2027). Com os destinos novos de 28/12/2026 a
+# rodada passou de ~55 para ~130 chamadas de calendario e o Google respondeu
+# com HTTP 429 e recusa (codigo 13) em quase tudo: rodadas de 17 min com 110
+# falhas e as rotas novas sem nenhuma leitura. Agora cada rodada le so uma
+# fatia de cada fila e o resto espera a vez, em rodizio:
+#   - CAL_SEMPRE (Congonhas, viagem a trabalho) inteiro em toda rodada;
+#   - CAL_POR_RODADA tarefas (destino, duracao) das outras rotas de calendario;
+#   - LUA_POR_RODADA tarefas (rota, trimestre, duracao) das internacionais;
+#   - SONDAS_POR_RODADA destinos na sonda de detalhe, alem de SONDA_SEMPRE.
+# QUEBRA_CAL recusas seguidas encerram a etapa de calendario da rodada: insistir
+# com o Google recusando so prolonga o bloqueio.
+CAL_SEMPRE = ("CGH",)
+CAL_POR_RODADA = 14
+LUA_POR_RODADA = 30
+SONDA_SEMPRE = ("CGH",)
+SONDAS_POR_RODADA = 4
+QUEBRA_CAL = 6
 # Quantos pares ja conhecidos como mais baratos re-sondar por destino
 MELHORES_POR_DESTINO = 5
 
@@ -428,7 +443,12 @@ def calendario(dest, dur, ini, fim):
     tem cache; quem decide se e falha e o chamador, comparando com o
     rendimento esperado.
     """
-    ida_ref = ini + timedelta(days=14)
+    # A janela nunca comeca no passado: com a data de referencia vencida a
+    # RPC recusa (as janelas fixas de 2027 comecam em 01/01/2027).
+    ini = max(ini, agora().date() + timedelta(days=1))
+    if ini > fim:
+        return []
+    ida_ref = min(ini + timedelta(days=14), fim)
     volta_ref = ida_ref + timedelta(days=dur)
     orig, iata = rota_de(dest)
     leg = lambda a, b, dt: [[[[a, 0]]], [[[b, 0]]], None, 0, None, None, dt,
@@ -686,7 +706,7 @@ def poda_alem_do_horizonte(h):
 def pares_validos():
     """Todos os pares (ida, dur) dentro da janela."""
     pares = []
-    d = PARTIDA_INI
+    d = max(PARTIDA_INI, agora().date() + timedelta(days=1))   # so partidas futuras
     while d <= PARTIDA_FIM:
         for dur in range(DUR_MIN, DUR_MAX + 1):
             if d + timedelta(days=dur) <= VOLTA_MAX:
@@ -774,28 +794,44 @@ def rodada():
     ok, falhas = {}, {}
     fonte = "actions" if os.environ.get("GITHUB_ACTIONS") else "mac"
 
-    # 1) Radar pelo calendario, todas as duracoes, nas rotas com cache
-    for cdest in CAL_DESTINOS:
-        ini, fim, vmax, dmin, dmax = janela(cdest)
-        total_cal = 0
-        for dur in range(dmin, dmax + 1):
-            try:
-                dias = calendario(cdest, dur, ini, fim)
-                uteis = 0
-                for ida, volta, preco in dias:
-                    if ini <= ida <= fim and volta <= vmax:
-                        registra_radar(h, cdest, dur, ida, preco)
-                        uteis += 1
-                total_cal += uteis
-                log(f"calendario {cdest} dur={dur}: {uteis} datas")
-            except Exception as e:
-                falhas[f"calendario {cdest} {dur}"] = str(e)[:200]
-                log(f"FALHA calendario {cdest} dur={dur}: {e}")
-            time.sleep(2 + random.random() * 2)
-        if total_cal == 0:
-            falhas[f"calendario {cdest}"] = "todas as duracoes vieram vazias"
-        else:
-            ok[f"calendario {cdest}"] = total_cal
+    # 1) Radar pelo calendario, com orcamento por rodada (ver CAL_POR_RODADA):
+    # Congonhas inteiro, mais uma fatia em rodizio das outras rotas.
+    def _le_calendario(cdest, dur):
+        ini, fim, vmax, _, _ = janela(cdest)
+        dias = calendario(cdest, dur, ini, fim)
+        uteis = 0
+        for ida, volta, preco in dias:
+            if ini <= ida <= fim and volta <= vmax:
+                registra_radar(h, cdest, dur, ida, preco)
+                uteis += 1
+        return uteis
+
+    sempre = [(d, dur) for d in CAL_SEMPRE
+              for dur in range(janela(d)[3], janela(d)[4] + 1)]
+    rot = [(d, dur) for d in CAL_DESTINOS if d not in CAL_SEMPRE
+           for dur in range(janela(d)[3], janela(d)[4] + 1)]
+    pos_cal = h["rodizio"].get("cal", 0)
+    fila = sempre + [rot[(pos_cal + i) % len(rot)]
+                     for i in range(min(CAL_POR_RODADA, len(rot)))]
+    recusas, feitos_rot = 0, 0
+    for n_t, (cdest, dur) in enumerate(fila):
+        if recusas >= QUEBRA_CAL:
+            log(f"calendario: {recusas} recusas seguidas; o resto fica para a proxima rodada")
+            break
+        try:
+            uteis = _le_calendario(cdest, dur)
+            recusas = 0
+            if uteis:
+                ok[f"calendario {cdest}"] = ok.get(f"calendario {cdest}", 0) + uteis
+            log(f"calendario {cdest} dur={dur}: {uteis} datas")
+        except Exception as e:
+            falhas[f"calendario {cdest} {dur}"] = str(e)[:200]
+            recusas += 1
+            log(f"FALHA calendario {cdest} dur={dur}: {e}")
+        if n_t >= len(sempre):
+            feitos_rot += 1
+        time.sleep(3 + random.random() * 2)
+    h["rodizio"]["cal"] = (pos_cal + feitos_rot) % len(rot)
 
     # 1b) Conferencia direta no site da GOL (BSB<->CGH), mesma frequencia
     try:
@@ -830,39 +866,40 @@ def rodada():
             log(f"FALHA fixo {fdest} {fida}: {e}")
         time.sleep(3 + random.random() * 3)
 
-    # 1d) Radar da aba Lua de mel: uma fatia (janela-trimestre, duracao) por
-    # rodada, para as 48 rotas. Fatiado porque a RPC rejeita faixa de duracao
-    # e porque 48 rotas x 6 duracoes x 4 janelas numa rodada so estourariam o
-    # tempo; assim cada rodada custa ~27 chamadas e a grade inteira se renova
-    # a cada 24 rodadas.
-    fatias = [(w, dur) for w in range(len(LUA_JANELAS))
-              for dur in range(LUA_DMIN, LUA_DMAX + 1)]
-    pos_lua = h["rodizio"].get("lua", 0)
-    wi, ldur = fatias[pos_lua % len(fatias)]
-    lini, lfim = LUA_JANELAS[wi]
-    total_lua, falhas_lua = 0, 0
-    for rkey in LUA_ROTAS:
-        if RPC_BARRADA:
-            log("lua: RPC recusada; a fatia fica para a proxima rodada")
+    # 1d) Radar das rotas internacionais de varias origens (chave "lua", do
+    # tempo em que eram a aba Lua de mel). A RPC rejeita faixa de duracao,
+    # entao a grade e de tarefas (rota, trimestre, duracao); cada rodada le
+    # LUA_POR_RODADA delas em rodizio. A ordem percorre todas as rotas dentro
+    # de cada fatia, para toda rota nova ganhar uma leitura nas primeiras
+    # rodadas. Trimestre que ja passou inteiro sai da fila.
+    amanha = agora().date() + timedelta(days=1)
+    tarefas_lua = [(rkey, w, dur)
+                   for w in range(len(LUA_JANELAS)) if LUA_JANELAS[w][1] >= amanha
+                   for dur in range(LUA_DMIN, LUA_DMAX + 1)
+                   for rkey in LUA_ROTAS]
+    pos_lua = h["rodizio"].get("lua2", 0)
+    total_lua, feitos_lua = 0, 0
+    for i in range(min(LUA_POR_RODADA, len(tarefas_lua))):
+        if RPC_BARRADA or recusas >= QUEBRA_CAL:
+            log("lua: calendario recusado; o resto fica para a proxima rodada")
             break
+        rkey, wi, ldur = tarefas_lua[(pos_lua + i) % len(tarefas_lua)]
+        lini, lfim = LUA_JANELAS[wi]
         try:
             dias = calendario(rkey, ldur, lini, lfim)
-            uteis = 0
+            recusas = 0
             for ida, volta, preco in dias:
                 if volta <= LUA_VOLTA_MAX:
                     registra_radar(h, rkey, ldur, ida, preco)
-                    uteis += 1
-            total_lua += uteis
+                    total_lua += 1
         except Exception as e:
-            falhas[f"lua {rkey}"] = str(e)[:200]
-            falhas_lua += 1
-            if falhas_lua >= 5:
-                log("lua: 5 rotas seguidas falhando; deixo o resto para a proxima")
-                break
-        time.sleep(1.5 + random.random() * 1.5)
-    if not RPC_BARRADA:
-        h["rodizio"]["lua"] = (pos_lua + 1) % len(fatias)
-    log(f"lua: janela {wi + 1}/4, {ldur} noites: {total_lua} datas")
+            falhas[f"lua {rkey} {wi} {ldur}"] = str(e)[:200]
+            recusas += 1
+        feitos_lua += 1
+        time.sleep(2.5 + random.random() * 2)
+    if tarefas_lua:
+        h["rodizio"]["lua2"] = (pos_lua + feitos_lua) % len(tarefas_lua)
+    log(f"lua: {feitos_lua} tarefas, {total_lua} datas")
     if total_lua:
         ok["lua radar"] = total_lua
 
@@ -870,6 +907,8 @@ def rodada():
     pares = ordem_rodizio(pares_validos())
     desafios_seguidos = 0
     for dest in ROTATIVOS:
+        if not pares:
+            break             # a janela da viagem ja passou inteira
         if RPC_BARRADA and dest in SEM_PAGINA:
             log(f"busca {dest}: RPC recusada e rota sem pagina; fica para o Actions")
             continue
@@ -902,16 +941,17 @@ def rodada():
 
     # 3) Sonda dos pares mais baratos ja conhecidos (todos os destinos)
     if desafios_seguidos < 3:
-        for dest in DESTINOS:
+        outros = [d for d in DESTINOS if d not in SONDA_SEMPRE and d not in FIXOS]
+        pos_s = h["rodizio"].get("sonda", 0)
+        escolhidos = list(SONDA_SEMPRE) + [outros[(pos_s + i) % len(outros)]
+                                           for i in range(min(SONDAS_POR_RODADA, len(outros)))]
+        h["rodizio"]["sonda"] = (pos_s + SONDAS_POR_RODADA) % len(outros)
+        for dest in escolhidos:
             if dest in FIXOS:
                 continue          # par unico, ja lido inteiro no passo 1c
             if RPC_BARRADA and dest in SEM_PAGINA:
                 continue          # sem RPC nao ha porta para esta rota
-            n = MELHORES_POR_DESTINO if dest != "LIS" else MELHORES_POR_DESTINO * 2
-            if dest in EUROPA_NOVOS:
-                n = 3
-            if dest in LAZER:
-                n = 2         # sete destinos novos: sonda curta para caber na rodada
+            n = MELHORES_POR_DESTINO if dest in SONDA_SEMPRE else 3
             sondados = 0
             melhor_da_sonda = None
             for ida, volta in melhores_conhecidos(h, dest, n):

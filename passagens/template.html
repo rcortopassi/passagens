@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
-<title>Passagens: trabalho, Rio, Brasil, férias e Europa</title>
+<title>Passagens: Brasil, Europa, Américas, México e EUA</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230ABAB5'/%3E%3Cg transform='translate(4 4)'%3E%3Cpath fill='%23fff' d='M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 /* Visual de aplicativo (28/12/2026), na linha do /honeymoon/: fundo cinza
@@ -44,7 +44,7 @@ h1{font-size:24px; font-weight:750; letter-spacing:-.01em; margin:1px 0}
 .botao-tema{border:1px solid var(--borda); background:var(--fundo);
   border-radius:999px; padding:6px 14px; cursor:pointer; font-size:12.5px;
   color:var(--fraco); white-space:nowrap; margin-top:4px}
-.abas-top{display:grid; grid-template-columns:repeat(5,1fr); margin:0 -6px}
+.abas-top{display:grid; grid-template-columns:repeat(4,1fr); margin:0 -6px}
 .abas-top button{display:flex; flex-direction:column; align-items:center; gap:3px;
   padding:7px 2px 9px; background:none; border:0; border-bottom:2.5px solid transparent;
   color:var(--fraco); font-size:11px; letter-spacing:.05em; text-transform:uppercase;
@@ -281,15 +281,17 @@ de datas e calendário de preços onde a rota tem cache). O preço é o da tarif
 mais barata da econômica; em geral NÃO inclui bagagem despachada nas tarifas
 básicas de algumas companhias, e o mercado brasileiro do Google não permite
 filtrar por mala. Antes de comprar, conferir a franquia no site da companhia.</p>
-<p><b>Leituras.</b> Lisboa, Roma, Paris, Atenas, Congonhas, Santos Dumont, Galeão e os destinos de
-descanso no Brasil são lidos pelo calendário de preços do Google, inteiros a
-cada rodada. Lyon e Genebra não têm cache de calendário nem no site oficial:
-são lidas por busca completa, em rodízio de pares de datas, então cada célula
-do mapa tem uma idade; o painel a mostra. Preço vigente é o da última rodada;
-leitura velha fica marcada. A seção Férias varre 48 rotas (16 aeroportos por 3
-origens; os cinco do Havaí aparecem juntos): cada rodada lê uma fatia (trimestre e duração) e a grade inteira de
-2027 se renova a cada 24 rodadas, mais a sonda horária dos 6 pares mais
-baratos do grupo com o posicionamento BSB nas mesmas datas.</p>
+<p><b>Leituras.</b> Cada rodada lê uma parte das rotas, em rodízio, para não
+ser barrada pelo Google: Congonhas inteiro em toda rodada; as outras rotas do
+Brasil a cada poucas rodadas; as internacionais (Europa, Américas, México e
+EUA, cada cidade a partir de Brasília, Guarulhos e Galeão) em uma grade de
+trimestre e duração que leva alguns dias para dar a volta completa. Por isso
+cada célula do mapa tem uma idade, e o painel a mostra; leitura velha fica
+marcada. Os pares mais baratos são conferidos em detalhe (companhias e faixa
+típica do Google), com o posicionamento de Brasília nas mesmas datas quando a
+oferta sai de Guarulhos ou do Galeão. Lyon e Genebra não têm calendário no
+Google: são lidas por busca completa, só a partir de Brasília e só para
+partidas até 18/03/2027.</p>
 <p><b>Conferência direta.</b> Para Congonhas, o painel também lê na mesma
 frequência a tarifa mais barata que a própria GOL anuncia no site dela (o
 cache que alimenta as páginas de ofertas do voegol.com.br). A busca completa
@@ -299,7 +301,7 @@ contra robôs e fica de fora.</p>
 média móvel de 30 dias com folga de 3%, com silêncio de 48h; aviso forte quando
 fica abaixo do percentil 10 de tudo que já foi visto no destino. Nas duas
 primeiras semanas não há base para média e o painel diz isso em vez de inventar.</p>
-<p><b>Gastos.</b> A aba Gastos existe nas férias que já têm estimativa além da
+<p><b>Gastos.</b> A aba Gastos existe nas viagens que já têm estimativa além da
 passagem (ponto âmbar ao lado da cidade). A conta parte do que a lua de mel de
 dezembro de 2026 custou e é uma estimativa para planejar, não uma cotação.</p>
 <p id="diagnostico"></p>
@@ -311,23 +313,23 @@ dezembro de 2026 custou e é uma estimativa para planejar, não uma cotação.</
 "use strict";
 const H = /*__DADOS__*/{};
 const NOME = {LYS:"Lyon", GVA:"Genebra", LIS:"Lisboa",
-              CGH:"Congonhas", SDU:"Santos Dumont", GIG:"Galeão",
+              CGH:"São Paulo (Congonhas)", SDU:"Rio (Santos Dumont)", GIG:"Rio (Galeão)",
               FOR:"Fortaleza", REC:"Recife", JPA:"João Pessoa",
               FEN:"Fernando de Noronha", NAT:"Natal", MCZ:"Maceió",
-              SSA:"Salvador", FLN:"Florianópolis",
-              "BSB:FCO":"Roma", "BSB:CDG":"Paris", ATH:"Atenas"};
+              SSA:"Salvador", FLN:"Florianópolis"};
 const COR = {LYS:"#1d5c8f", GVA:"#2e7d4f", LIS:"#b0701c",
              CGH:"#1d5c8f", SDU:"#1d5c8f", GIG:"#2e7d4f"};
 const ADULTOS = {LYS:2, GVA:2, LIS:2, CGH:1, SDU:2, GIG:2,
-  FOR:2, REC:2, JPA:2, FEN:2, NAT:2, MCZ:2, SSA:2, FLN:2,
-  "BSB:FCO":2, "BSB:CDG":2, ATH:2};
+  FOR:2, REC:2, JPA:2, FEN:2, NAT:2, MCZ:2, SSA:2, FLN:2};
 // Aba Ferias: 16 aeroportos x 3 origens (os 5 do Havai formam uma cidade so). A chave embute a origem quando nao
 // e BSB ("GRU:FCO" = Guarulhos para Roma). GRU2/GIG2 sao o posicionamento
 // BSB<->hub, 2 adultos, sondado nas mesmas datas da melhor oferta.
 const LUA_CIDADES = {FCO:"Roma", MXP:"Milão", CDG:"Paris", MAD:"Madri",
   BCN:"Barcelona", BER:"Berlim", FRA:"Frankfurt", LAX:"Los Angeles",
   YYZ:"Toronto", CUN:"Cancún", SFO:"São Francisco",
-  OGG:"Maui", LIH:"Kauaʻi", HNL:"Honolulu", KOA:"Kona", ITO:"Hilo"};
+  OGG:"Maui", LIH:"Kauaʻi", HNL:"Honolulu", KOA:"Kona", ITO:"Hilo",
+  LIS:"Lisboa", ATH:"Atenas", LYS:"Lyon", GVA:"Genebra",
+  EZE:"Buenos Aires", LIM:"Lima", MVD:"Montevidéu", SCL:"Santiago"};
 // Havai: cinco aeroportos numa cidade so (chip "Havaí", cidadeAtiva "HAVAI").
 const HAVAI = ["OGG", "LIH", "HNL", "KOA", "ITO"];
 const CORC = {FCO:"#b3382e", MXP:"#7b5ea7", CDG:"#1d5c8f", MAD:"#b0701c",
@@ -347,103 +349,89 @@ NOME.GRU2 = "BSB-Guarulhos"; NOME.GIG2 = "BSB-Galeão";
 ADULTOS.GRU2 = 2; ADULTOS.GIG2 = 2;
 const ROTA_EXTRA = {GRU2:["BSB","GRU"], GIG2:["BSB","GIG"]};
 const rotaDe = k => ROTA_EXTRA[k] || (k.includes(":") ? k.split(":") : ["BSB", k]);
-const GRUPOS = {
-  europa: {nome:"Europa", icone:"europa", titulo:"Europa, janeiro a março de 2027", destinos:["LYS","GVA","LIS","BSB:FCO","BSB:CDG","ATH"], padrao:"LIS",
-    durMin:7, durMax:14, fixo:["2027-01-01","2027-03-18"],
-    sub:"Brasília (BSB) para Lyon, Genebra, Lisboa, Roma, Paris e Atenas; ida e volta, 2 adultos, " +
-        "econômica; partidas de 01/01/2027 a 18/03/2027 com volta até " +
-        "25/03/2027 (estadia de 7 a 14 noites). Preços em reais, TOTAL para " +
-        "os dois passageiros.",
-    palpite:"<b>Palpite inicial, ainda não medido por este painel</b> " +
-        "(sazonalidade conhecida de Brasil para Europa; vai sendo substituído " +
-        "pela medição): partidas mais baratas no fim de fevereiro e na " +
-        "primeira quinzena de março, depois do Carnaval (9 de fevereiro de " +
-        "2027); mais caras na primeira semana de janeiro e na semana do " +
-        "Carnaval. Melhor época provável de compra: de setembro a início de " +
-        "dezembro de 2026, com a Black Friday (27/11/2026) como evento de " +
-        "maior chance."},
-  sp: {nome:"Trabalho", icone:"trabalho", titulo:"São Paulo, a trabalho", destinos:["CGH"], padrao:"CGH",
-    durMin:2, durMax:7,
-    sub:"Brasília (BSB) para São Paulo Congonhas (CGH); ida e volta, " +
-        "1 adulto, econômica. Sem viagem marcada: o painel vigia os próximos " +
-        "4 meses, estadias de 2 a 7 noites, para ir quando estiver barato; " +
-        "a janela anda sozinha todo dia.",
-    palpite:"<b>Palpite inicial, ainda não medido por este painel</b> " +
-        "(sazonalidade conhecida do mercado doméstico; vai sendo substituído " +
-        "pela medição): a ponte aérea tem preço puxado por dia da semana e " +
-        "horário mais que por estação; terça a quinta costuma ser mais " +
-        "barato, sexta e domingo à noite mais caros; feriados prolongados e " +
-        "férias escolares sobem. Comprar de 2 semanas a 2 meses antes " +
-        "costuma bastar; última hora é caro."},
-  rio: {nome:"Rio", icone:"rio", titulo:"Rio de Janeiro", destinos:["SDU","GIG"], padrao:"SDU",
-    durMin:2, durMax:7,
-    sub:"Brasília (BSB) para Rio de Janeiro, Santos Dumont (SDU) e Galeão " +
-        "(GIG); ida e volta, 2 adultos, econômica. Sem viagem marcada: o " +
-        "painel vigia os próximos 4 meses, estadias de 2 a 7 noites, para " +
-        "ir quando estiver barato; a janela anda sozinha todo dia.",
-    palpite:"<b>Palpite inicial, ainda não medido por este painel</b> " +
-        "(sazonalidade conhecida do mercado doméstico; vai sendo substituído " +
-        "pela medição): Rio em alta temporada de dezembro ao Carnaval, com " +
-        "Réveillon e Carnaval como picos; feriados prolongados sobem; as " +
-        "janelas tradicionalmente baratas são de abril a junho e de agosto " +
-        "a novembro. Comprar de 1 a 3 meses antes costuma pegar os menores " +
-        "preços."},
-  lua: {nome:"Férias", icone:"ferias", titulo:"Férias no exterior", destinos:LUA_ROTAS, padrao:"FCO",
-    durMin:7, durMax:12, fixo:["2027-01-01","2027-11-30"], lua:true,
-    intradiaExtra:["LUA"],
-    sub:"Caça à oportunidade para a viagem do casal em 2027: Roma é o alvo " +
-        "(com Milão como porta alternativa da Itália), comparada com Paris, " +
-        "Madri, Barcelona, Berlim, Frankfurt, Los Angeles, São Francisco, " +
-        "Toronto, Cancún e Havaí (Maui, Kauaʻi, Honolulu, Kona e Hilo), a " +
-        "partir de Brasília, São Paulo (GRU) e Rio (GIG). Ida e volta, 2 " +
-        "adultos, econômica, 7 a 12 noites, partidas de janeiro a novembro " +
-        "de 2027. Quando a melhor oferta sai de GRU ou do Galeão, o painel " +
-        "soma o posicionamento BSB de ida e volta nas mesmas datas, porque " +
-        "o custo real inclui chegar lá. Preços TOTAIS para os dois.",
-    palpite:"<b>Palpite inicial, ainda não medido por este painel</b> " +
-        "(sazonalidade conhecida; vai sendo substituído pela medição): para " +
-        "a Europa, as partidas mais baratas ficam entre fim de janeiro e " +
-        "meados de março (fora o Carnaval) e de meados de outubro a " +
-        "novembro; o verão europeu (junho a agosto) é o pico. Toronto segue " +
-        "padrão parecido, com inverno rigoroso barato; Los Angeles é mais " +
-        "estável, com pico em julho e dezembro. Melhor época provável de " +
-        "compra: 4 a 7 meses antes da partida, com a Black Friday " +
-        "(26/11/2027 para partidas do fim do ano; a de 27/11/2026 já pega " +
-        "as partidas do 1º semestre) como evento de maior chance."},
-};
-GRUPOS.brasil = {nome:"Brasil", icone:"brasil", titulo:"Descanso no Brasil",
-  destinos:["FOR","REC","JPA","FEN","NAT","MCZ","SSA","FLN"], padrao:"FOR",
-  durMin:3, durMax:7,
-  sub:"Brasília (BSB) para o litoral: Fortaleza, Recife, João Pessoa, " +
-      "Fernando de Noronha, Natal, Maceió, Salvador e Florianópolis; ida e volta, " +
-      "2 adultos, econômica. Sem viagem marcada: o painel vigia os próximos " +
-      "4 meses, estadias de 3 a 7 noites, para ir quando estiver barato; a " +
-      "janela anda sozinha todo dia.",
+// Painel por REGIAO (01/01/2027, a pedido): Brasil, Europa, Americas, Mexico
+// e EUA. O Brasil e o grupo simples (so de Brasilia, janela rolante); os
+// internacionais sao grupos de varias origens (flag lua, do tempo da aba Lua
+// de mel): cada cidade lida a partir de BSB, GRU e GIG, ao longo de 2027.
+const GRUPOS = {};
+GRUPOS.brasil = {nome:"Brasil", icone:"brasil", titulo:"Brasil",
+  destinos:["CGH","SDU","GIG","FOR","REC","JPA","FEN","NAT","MCZ","SSA","FLN"],
+  padrao:"CGH", durMin:2, durMax:7,
+  sub:"Brasília (BSB) para São Paulo (Congonhas, a trabalho, 1 adulto), Rio " +
+      "de Janeiro e o litoral: Fortaleza, Recife, João Pessoa, Fernando de " +
+      "Noronha, Natal, Maceió, Salvador e Florianópolis (2 adultos); ida e " +
+      "volta, econômica. Sem viagem marcada: o painel vigia os próximos 4 " +
+      "meses, estadias de 2 a 7 noites (3 a 7 nos destinos de descanso), " +
+      "para ir quando estiver barato; a janela anda sozinha todo dia.",
   palpite:"<b>Palpite inicial, ainda não medido por este painel</b> " +
       "(sazonalidade conhecida do mercado doméstico; vai sendo substituído " +
-      "pela medição): o Nordeste é mais caro de dezembro ao Carnaval e em " +
-      "julho; as janelas baratas costumam ser de março a junho e de agosto " +
-      "a novembro, fora dos feriados prolongados. Noronha tem poucos voos e " +
-      "preço alto o ano todo; o que varia mais é a disponibilidade. " +
-      "Florianópolis segue o verão do Sul: cara de dezembro a fevereiro, " +
-      "barata no inverno. Comprar " +
-      "de 1 a 3 meses antes costuma pegar os menores preços."};
-const ORDEM_GRUPOS = ["sp", "rio", "brasil", "lua", "europa"];
+      "pela medição): na ponte aérea o preço depende mais do dia da semana " +
+      "e do horário (terça a quinta mais barato; sexta e domingo à noite " +
+      "mais caros). Rio e Nordeste são mais caros de dezembro ao Carnaval e " +
+      "em julho, e mais baratos de março a junho e de agosto a novembro, " +
+      "fora dos feriados. Noronha tem poucos voos e preço alto o ano todo. " +
+      "Florianópolis segue o verão do Sul. Comprar de 1 a 3 meses antes " +
+      "costuma pegar os menores preços; última hora é caro."};
+const SUB_INT = " Cada cidade é lida a partir de Brasília, São Paulo (GRU) e " +
+  "Rio (GIG); ida e volta, 2 adultos, econômica, 7 a 12 noites, partidas " +
+  "até novembro de 2027. Quando a melhor oferta sai de GRU ou do Galeão, o " +
+  "painel soma o posicionamento de Brasília nas mesmas datas, porque o " +
+  "custo real inclui chegar lá. Preços TOTAIS para os dois.";
+function grupoInt(nome, icone, titulo, cidades, padrao, sub, palpite){
+  return {nome, icone, titulo, cidades, padrao, sub: sub + SUB_INT, palpite,
+    destinos: cidades.flatMap(ia => ["", "GRU:", "GIG:"].map(p => p + ia)),
+    durMin:7, durMax:12, fixo:["2027-01-01","2027-11-30"], lua:true,
+    intradiaExtra:["LUA"]};
+}
+GRUPOS.europa = grupoInt("Europa", "europa", "Europa",
+  ["FCO","MXP","CDG","LIS","MAD","BCN","BER","FRA","ATH","LYS","GVA"], "FCO",
+  "Roma e Milão (a Itália é o alvo), Paris, Lisboa, Madri, Barcelona, " +
+  "Berlim, Frankfurt, Atenas, Lyon e Genebra. Lyon e Genebra só têm leitura " +
+  "a partir de Brasília, para partidas até 18/03/2027.",
+  "<b>Palpite inicial, ainda não medido por este painel</b> (sazonalidade " +
+  "conhecida; vai sendo substituído pela medição): as partidas mais baratas " +
+  "ficam entre fim de janeiro e meados de março (fora o Carnaval) e de " +
+  "meados de outubro a novembro; o verão europeu (junho a agosto) é o pico. " +
+  "Melhor época provável de compra: 4 a 7 meses antes da partida.");
+GRUPOS.americas = grupoInt("Américas", "rio", "Américas",
+  ["EZE","MVD","SCL","LIM","YYZ"], "EZE",
+  "Buenos Aires, Montevidéu, Santiago, Lima e Toronto.",
+  "<b>Palpite inicial, ainda não medido por este painel</b> (sazonalidade " +
+  "conhecida; vai sendo substituído pela medição): Buenos Aires, Montevidéu " +
+  "e Santiago ficam mais caros em janeiro, julho e nos feriados " +
+  "prolongados; março a junho e agosto a novembro costumam ser mais " +
+  "baratos. Lima varia pouco ao longo do ano. Toronto é barata no inverno " +
+  "rigoroso e cara de junho a agosto. Comprar de 2 a 5 meses antes.");
+GRUPOS.norte = grupoInt("México e EUA", "ferias", "México e Estados Unidos",
+  ["CUN","LAX","SFO","OGG","LIH","HNL","KOA","ITO"], "CUN",
+  "Cancún, Los Angeles, São Francisco e o Havaí (Maui, Kauaʻi, Honolulu, " +
+  "Kona e Hilo, reunidos na cidade Havaí).",
+  "<b>Palpite inicial, ainda não medido por este painel</b> (sazonalidade " +
+  "conhecida; vai sendo substituído pela medição): Cancún e Havaí têm pico " +
+  "no Natal, no Réveillon e em julho; maio, setembro e outubro costumam " +
+  "ser os meses mais baratos (em Cancún, é a temporada de furacões). A " +
+  "Califórnia é mais estável, com pico em julho e dezembro. Melhor época " +
+  "provável de compra: 4 a 7 meses antes da partida.");
+const ORDEM_GRUPOS = ["brasil", "europa", "americas", "norte"];
 const TODOS = Object.values(GRUPOS).flatMap(g=>g.destinos);
 TODOS.push("GRU2", "GIG2");   // posicionamento: precisa de series como os demais
-let grupoAtivo = "sp";   // abre em Sao Paulo (pedido de 02/10/2026)
+let grupoAtivo = "brasil";   // abre em Sao Paulo (pedido de 02/10/2026)
 // Filtro de cidade (02/10/2026): o painel abre pela cidade escolhida no alto.
 // cidadeAtiva = null mostra o grupo inteiro (comparacao entre destinos);
 // nos grupos domesticos e Europa a cidade e a sigla do destino; na Baby Moon
 // e a sigla da cidade, somando as tres origens.
-let cidadeAtiva = null;
+let cidadeAtiva = "CGH";
 const naCidade = ia => cidadeAtiva === "HAVAI" ? HAVAI.includes(ia) : ia === cidadeAtiva;
+// Preco "vigente": leitura de ate VIG dias antes da mais recente da rota. Com
+// a coleta em rodizio (01/01/2027) a grade de uma rota nao e relida inteira
+// no mesmo dia: as internacionais levam dias para dar a volta.
+const VIG = () => GRUPOS[grupoAtivo].lua ? 10 : 3;
 const iataDe = k => k.includes(":") ? k.split(":")[1] : k;
 const DEST = () => {
   const d = GRUPOS[grupoAtivo].destinos;
   return cidadeAtiva ? d.filter(k => k === cidadeAtiva || naCidade(iataDe(k))) : d;
 };
-const luaCidades = () => Object.keys(LUA_CIDADES)
+const luaCidades = () => (GRUPOS[grupoAtivo].cidades || [])
   .filter(ia => !cidadeAtiva || naCidade(ia));
 const BASE_DIA = new Date(Date.UTC(2026,7,1));   // 2026-08-01
 const fmt = n => "R$ " + Math.round(n).toLocaleString("pt-BR");
@@ -517,7 +505,7 @@ function vigenteDe(dest){
   const hojeS = dstr(dataDeIdx(HOJE_IDX));
   let melhor = null;
   for (const [ch, c] of Object.entries(d.celulas))
-    if (c.idx >= d.ultimoIdx - 1 && ch.split("|")[0] > hojeS &&
+    if (c.idx >= d.ultimoIdx - VIG() && ch.split("|")[0] > hojeS &&
         (!melhor || c.preco < melhor.preco))
       melhor = {...c, ch};
   return melhor;
@@ -603,8 +591,7 @@ function cartoesLua(){
     }
     html += "</tr>";
   }
-  html += `</table><div class="nota">* Itália é o alvo da viagem; as outras
-    cidades servem de régua de oportunidade. O total soma o posicionamento
+  html += `</table><div class="nota">${italia ? "* Itália é o alvo; as outras cidades servem de régua de oportunidade. " : ""}O total soma o posicionamento
     BSB de ida e volta (2 adultos, mesmas datas) quando a origem é GRU ou
     Galeão; o posicionamento é sondado por hora só para os pares mais baratos,
     então células fora do topo podem mostrar só o voo. Clique no preço para
@@ -625,7 +612,7 @@ function cartoes(){
     // com partida ainda no futuro (a janela rolante deixa datas para tras)
     let melhor=null;
     for (const [ch,c] of Object.entries(d.celulas))
-      if (c.idx >= d.ultimoIdx-1 && ch.split("|")[0] > hojeS &&
+      if (c.idx >= d.ultimoIdx - VIG() && ch.split("|")[0] > hojeS &&
           (!melhor || c.preco < melhor.preco))
         melhor = {...c, ch};
     vig[dest] = melhor;
@@ -655,7 +642,7 @@ function cartoes(){
       corpo += `<div class="preco" style="color:${COR[dest]}"><a class="compra"
         href="${linkGoogle(dest, ida, dstr(volta))}" target="_blank"
         rel="noopener">${fmt(m.preco)}</a>${tag}${vtag}</div>
-        <div class="det">menor vigente: sair ${dbr(ida)}, voltar ${dbr(dstr(volta))}
+        <div class="det">${ADULTOS[dest] === 1 ? "1 adulto; " : "2 adultos; "}menor vigente: sair ${dbr(ida)}, voltar ${dbr(dstr(volta))}
         (${dur} noites)${mm!==null ? "; média 30d " + fmt(mm) : ""}
         <br><a href="${linkGoogle(dest, ida, dstr(volta))}" target="_blank"
         rel="noopener" style="color:${COR[dest]}">abrir no Google Voos</a></div>`;
@@ -664,8 +651,8 @@ function cartoes(){
     el.appendChild(card);
   }
   // premio dos destinos sobre o mais barato do grupo
-  const comVig = DEST().filter(d=>vig[d]);
-  if (comVig.length > 1){
+  const comVig = DEST().filter(d=>vig[d] && ADULTOS[d] !== 1);   // 1 adulto nao se compara com 2
+  if (comVig.length > 1 && comVig.length <= 3){   // com muitas cidades a lista nao diz nada
     const barato = comVig.reduce((a,b)=>vig[a].preco<=vig[b].preco?a:b);
     const linhas = [];
     for (const dest of comVig) if (dest !== barato){
@@ -1056,10 +1043,9 @@ function aplicaTema(){
   const p = T().paleta;
   PALETA.length = 0; PALETA.push(...p);
   for (const cfg of Object.values(GRUPOS)){
-    if (cfg.lua) continue;
-    cfg.destinos.forEach((d, i) => COR[d] = p[i % p.length]);
+    if (cfg.lua) cfg.cidades.forEach((ia, i) => CORC[ia] = p[i % p.length]);
+    else cfg.destinos.forEach((d, i) => COR[d] = p[i % p.length]);
   }
-  Object.keys(LUA_CIDADES).forEach((ia, i) => CORC[ia] = p[i % p.length]);
   for (const k of LUA_ROTAS) COR[k] = CORC[iataDe(k)];
   const btn = document.getElementById("botaoTema");
   if (btn) btn.textContent = tema === "escuro" ? "Modo claro" : "Modo noturno";
@@ -1187,7 +1173,7 @@ function diretas(){
   for (const dest of DEST()){
     const d = SD[dest];
     for (const [ch, c] of Object.entries(d.celulas))
-      if (c.idx >= d.ultimoIdx-1 && ch.split("|")[0] > hojeS &&
+      if (c.idx >= d.ultimoIdx - VIG() && ch.split("|")[0] > hojeS &&
           (menorGoogle === null || c.preco < menorGoogle)) menorGoogle = c.preco;
   }
   let nota = "";
@@ -1286,14 +1272,14 @@ function gastos(){
   if (!cidadeAtiva || !GASTOS[cidadeAtiva]){
     // comparacao das opcoes que ja tem estimativa
     let html = `<p class="sub">${CENARIO}. Toque numa opção para ver a conta por tipo de gasto.</p><div class="cartoes">`;
-    for (const ia of Object.keys(GASTOS)){
+    for (const ia of Object.keys(GASTOS).filter(x => cidadesDe(cfg).some(c => c[0] === x))){
       const [a, b] = somaGastos(ia), p = passagemDe(ia);
-      html += `<button class="cartao opcao" onclick="trocaCidade('lua|${ia}', 'gastos')">
+      html += `<button class="cartao opcao" onclick="trocaCidade('${grupoAtivo}|${ia}', 'gastos')">
         <div class="dest">${GASTOS[ia].titulo}</div>
         <div class="preco">${faixa(a, b)}</div>
         <div class="det">sem passagem${p ? "; passagem de referência hoje: " + fmt(p.preco) : "; passagem ainda sem leitura"}</div></button>`;
     }
-    html += `</div><p class="nota">As outras cidades das férias ainda não têm estimativa de gastos além da passagem.</p>`;
+    html += `</div><p class="nota">As outras cidades ainda não têm estimativa de gastos além da passagem.</p>`;
     el.innerHTML = html;
     return;
   }
@@ -1334,12 +1320,14 @@ const ICONES = {
 const VISTAS = [["resumo","Preços"], ["gastos","Gastos"], ["mapa","Quando ir"],
                 ["evolucao","Evolução"], ["cias","Companhias"]];
 let vistaAtiva = "resumo";
-const cidadesDe = cfg => cfg.lua ? [...Object.entries(LUA_CIDADES).filter(c => !HAVAI.includes(c[0])), ["HAVAI", "Havaí"]]
+const cidadesDe = cfg => cfg.lua ? [...cfg.cidades.filter(ia => !HAVAI.includes(ia)).map(ia => [ia, LUA_CIDADES[ia]]),
+                                    ...(cfg.cidades.includes("OGG") ? [["HAVAI", "Havaí"]] : [])]
                                  : cfg.destinos.map(d => [d, NOME[d]]);
 const nomeCidade = ia => ia === "HAVAI" ? "Havaí" : GRUPOS[grupoAtivo].lua ? LUA_CIDADES[ia] : NOME[ia];
 function temGastos(){
   const cfg = GRUPOS[grupoAtivo];
-  return !!cfg.lua && (!cidadeAtiva || !!GASTOS[cidadeAtiva]);
+  if (!cfg.lua) return false;
+  return cidadeAtiva ? !!GASTOS[cidadeAtiva] : cidadesDe(cfg).some(c => !!GASTOS[c[0]]);
 }
 function montaNav(){
   const nav = document.getElementById("abasGrupo");
@@ -1430,7 +1418,6 @@ function trocaGrupo(g){ trocaCidade(g + "|"); }
       cidadeAtiva = ia && cidadesDe(GRUPOS[g]).some(c => c[0] === ia) ? ia : null;
     }
   }
-  if (grupoAtivo === "sp") cidadeAtiva = null;
   if (vi && VISTAS.some(x => x[0] === vi)) vistaAtiva = vi;
   mapaDest = cidadeAtiva === "HAVAI" ? "OGG" : cidadeAtiva || GRUPOS[grupoAtivo].padrao; ciaDest = mapaDest;
 })();

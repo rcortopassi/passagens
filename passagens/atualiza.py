@@ -22,14 +22,12 @@ BASE = Path(__file__).parent
 sys.path.insert(0, str(BASE))
 
 DESTINOS = ("LYS", "GVA", "LIS", "CGH", "SDU", "GIG",
-            "FOR", "REC", "JPA", "FEN", "NAT", "MCZ", "SSA", "FLN",
-            "BSB:FCO", "BSB:CDG", "ATH")
+            "FOR", "REC", "JPA", "FEN", "NAT", "MCZ", "SSA", "FLN")
 NOME = {"LYS": "Lyon", "GVA": "Genebra", "LIS": "Lisboa",
         "CGH": "Congonhas", "SDU": "Santos Dumont", "GIG": "Galeão",
         "CNF": "Belo Horizonte", "FOR": "Fortaleza", "REC": "Recife",
         "JPA": "João Pessoa", "FEN": "Fernando de Noronha", "NAT": "Natal",
-        "MCZ": "Maceió", "SSA": "Salvador", "FLN": "Florianópolis",
-        "BSB:FCO": "Roma", "BSB:CDG": "Paris", "ATH": "Atenas"}
+        "MCZ": "Maceió", "SSA": "Salvador", "FLN": "Florianópolis"}
 FOLGA = 0.97
 BASE_MINIMA_DIAS = 14
 REPO = "rcortopassi/passagens"
@@ -60,10 +58,10 @@ def analisa():
             d, ida, volta = m[0]
             ch = f"{d}|{(volta - ida).days}"
             preco = h["radar"][ch][ida.isoformat()][-1][1]
-            resumo.append(f"Férias: {d} {ida.strftime('%d/%m')} "
+            resumo.append(f"Internacional: {d} {ida.strftime('%d/%m')} "
                           f"R$ {preco:,}".replace(",", "."))
     except Exception as e:
-        resumo.append(f"Férias sem leitura ({type(e).__name__})")
+        resumo.append(f"Internacional sem leitura ({type(e).__name__})")
     for dest in DESTINOS:
         por_dia = {}
         celulas = []
@@ -81,7 +79,7 @@ def analisa():
         if not por_dia:
             resumo.append(f"{NOME[dest]} sem leitura")
             continue
-        vigentes = [c[1] for c in celulas if c[0] >= ultimo - 1]
+        vigentes = [c[1] for c in celulas if c[0] >= ultimo - 3]
         menor = min(vigentes) if vigentes else None
         dias = len(por_dia)
         if menor is None:
